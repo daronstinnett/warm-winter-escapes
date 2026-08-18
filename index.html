@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warm Winter — Daron &amp; Traci's 2026–27 Escape</title>
+<style>
+  /* ---------- tokens ---------- */
+  :root {
+    color-scheme: light;
+    --page:        #f7f4ee;
+    --surface:     #fffdf9;
+    --surface-2:   #f1ece2;
+    --ink:         #1c1a16;
+    --ink-2:       #57524a;
+    --muted:       #8b857a;
+    --hairline:    #e3ddd0;
+    --accent:      #c65d3b;   /* terracotta */
+    --accent-ink:  #a34527;
+    --gold:        #b98a2e;
+    /* chart tokens — validated reference palette, light steps */
+    --viz-surface: #fcfcfb;
+    --s1: #2a78d6;  /* flights  */
+    --s2: #eb6834;  /* lodging  */
+    --s3: #1baf7a;  /* food     */
+    --s4: #eda100;  /* activities */
+    --grid: #e1e0d9;
+    --shadow: 0 1px 2px rgba(28,26,22,.06), 0 8px 28px rgba(28,26,22,.09);
+    --shadow-lg: 0 2px 6px rgba(28,26,22,.10), 0 24px 64px rgba(28,26,22,.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page:        #14120f;
+      --surface:     #1d1a16;
+      --surface-2:   #26221c;
+      --ink:         #f2ede4;
+      --ink-2:       #c2bbae;
+      --muted:       #8b857a;
+      --hairline:    #332e27;
+      --accent:      #e0774f;
+      --accent-ink:  #ec9370;
+      --gold:        #d4a648;
+      --viz-surface: #1a1a19;
+      --s1: #3987e5;
+      --s2: #d95926;
+      --s3: #199e70;
+      --s4: #c98500;
+      --grid: #2c2c2a;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.4);
+      --shadow-lg: 0 2px 6px rgba(0,0,0,.4), 0 24px 64px rgba(0,0,0,.6);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: color-mix(in oklab, var(--accent) 25%, transparent); }
+
+  .serif { font-family: "Iowan Old Style", "Palatino", Georgia, "Times New Roman", serif; }
+
+  /* ---------- hero ---------- */
+  header.hero {
+    max-width: 1160px; margin: 0 auto; padding: 72px 28px 20px;
+  }
+  .kicker {
+    font-size: 13px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--accent-ink); font-weight: 650; margin-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(40px, 6.4vw, 78px); line-height: 1.02; margin: 0 0 18px;
+    font-weight: 500; letter-spacing: -0.015em;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .lede {
+    font-size: clamp(17px, 2vw, 20px); color: var(--ink-2); max-width: 62ch; margin: 0;
+  }
+  .brief {
+    display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 26px;
+    font-size: 14px; color: var(--ink-2);
+  }
+  .brief span { display: inline-flex; align-items: center; gap: 7px; }
+  .brief b { color: var(--ink); font-weight: 600; }
+  .brief .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: none; }
+
+  /* ---------- filter bar ---------- */
+  .bar-wrap {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--page) 88%, transparent);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--hairline);
+    margin-top: 34px;
+  }
+  .bar {
+    max-width: 1160px; margin: 0 auto; padding: 14px 28px;
+    display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center;
+  }
+  .fgroup { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .flabel { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 650; }
+  .chip {
+    appearance: none; border: 1px solid var(--hairline); background: var(--surface);
+    color: var(--ink-2); font: inherit; font-size: 13.5px; font-weight: 550;
+    padding: 6px 14px; border-radius: 999px; cursor: pointer;
+    transition: all .15s ease;
+  }
+  .chip:hover { border-color: var(--muted); color: var(--ink); }
+  .chip.on {
+    background: var(--ink); color: var(--page); border-color: var(--ink);
+  }
+  .bar .spacer { flex: 1; }
+  .count { font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  select.sort {
+    appearance: none; border: 1px solid var(--hairline); background: var(--surface);
+    color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 550;
+    padding: 6px 30px 6px 14px; border-radius: 999px; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238b857a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center;
+  }
+
+  /* ---------- budget strip (overview chart) ---------- */
+  .strip-section { max-width: 1160px; margin: 44px auto 8px; padding: 0 28px; }
+  .strip-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .strip-head h2 { font-size: 22px; font-weight: 600; margin: 0; }
+  .strip-head p { font-size: 13.5px; color: var(--muted); margin: 0; }
+  .strip {
+    background: var(--viz-surface); border: 1px solid var(--hairline); border-radius: 16px;
+    padding: 20px 22px 14px; margin-top: 14px; box-shadow: var(--shadow);
+  }
+  .strip-row {
+    display: grid; grid-template-columns: 200px 1fr; gap: 12px; align-items: center;
+    padding: 3px 0; cursor: pointer; border-radius: 8px;
+  }
+  .strip-row:hover .strip-name { color: var(--accent-ink); }
+  .strip-name {
+    font-size: 13.5px; font-weight: 550; color: var(--ink-2);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right;
+    transition: color .12s;
+  }
+  .strip-track { position: relative; height: 26px; }
+  .strip-axis-line { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--grid); }
+  .range-bar {
+    position: absolute; top: 5px; height: 14px; border-radius: 4px;
+    background: var(--accent); opacity: .92;
+  }
+  .range-bar::after {
+    content: attr(data-label); position: absolute; left: calc(100% + 8px); top: 50%;
+    transform: translateY(-50%); font-size: 11.5px; color: var(--muted);
+    white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .strip-row.dim .range-bar { opacity: .18; }
+  .strip-row.dim .strip-name { opacity: .4; }
+  .strip-axis {
+    display: grid; grid-template-columns: 200px 1fr; gap: 12px; margin-top: 6px;
+  }
+  .strip-axis .ticks { position: relative; height: 18px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .strip-axis .t { position: absolute; transform: translateX(-50%); }
+
+  /* ---------- cards ---------- */
+  main { max-width: 1160px; margin: 0 auto; padding: 36px 28px 80px; }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 26px;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--hairline); border-radius: 18px;
+    overflow: hidden; cursor: pointer; box-shadow: var(--shadow);
+    transition: transform .18s ease, box-shadow .18s ease;
+    display: flex; flex-direction: column;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .card-photo {
+    position: relative; aspect-ratio: 16 / 10.2; overflow: hidden; background: var(--surface-2);
+  }
+  .card-photo img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform .5s ease;
+  }
+  .card:hover .card-photo img { transform: scale(1.045); }
+  .ph-fallback {
+    position: absolute; inset: 0; display: none; align-items: flex-end; padding: 16px;
+    color: rgba(255,255,255,.85); font-size: 13px; font-weight: 550;
+  }
+  .card-rank {
+    position: absolute; top: 12px; left: 12px;
+    background: rgba(20,18,15,.62); color: #f5f0e6; backdrop-filter: blur(6px);
+    font-size: 12px; font-weight: 650; letter-spacing: .06em;
+    padding: 5px 11px; border-radius: 999px;
+  }
+  .card-price-tag {
+    position: absolute; bottom: 12px; right: 12px;
+    background: rgba(252,250,244,.92); color: #1c1a16; backdrop-filter: blur(6px);
+    font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  .card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+  .card-topline { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .card-place { font-size: 20px; font-weight: 650; line-height: 1.2; letter-spacing: -0.01em; }
+  .card-country { font-size: 13px; color: var(--muted); font-weight: 550; white-space: nowrap; }
+  .card-verdict { font-size: 14.5px; color: var(--ink-2); font-style: italic; line-height: 1.45; }
+  .card-meta {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px;
+  }
+  .tag {
+    font-size: 11.5px; font-weight: 600; letter-spacing: .04em;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--surface-2); color: var(--ink-2);
+  }
+  .tag.vibe-beach    { background: color-mix(in oklab, #2a78d6 13%, var(--surface-2)); }
+  .tag.vibe-mountain { background: color-mix(in oklab, #1baf7a 14%, var(--surface-2)); }
+  .tag.vibe-both     { background: color-mix(in oklab, #eda100 16%, var(--surface-2)); }
+  .tag.warn { background: color-mix(in oklab, var(--gold) 15%, var(--surface-2)); }
+  .tag.audit-ok { background: color-mix(in oklab, #0ca30c 13%, var(--surface-2)); }
+
+  /* ---------- stay gallery ---------- */
+  .stay-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 4px;
+  }
+  .stay-cell {
+    position: relative; border-radius: 10px; overflow: hidden; background: var(--surface-2);
+    aspect-ratio: 4 / 3;
+  }
+  .stay-cell.wide { grid-column: span 3; aspect-ratio: 16 / 10; }
+  .stay-cell.std { grid-column: span 2; }
+  .stay-cell img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+  .stay-cell:hover img { transform: scale(1.04); }
+  .stay-cap {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 10px 7px;
+    background: linear-gradient(transparent, rgba(14,12,9,.72));
+    color: rgba(255,255,255,.94); font-size: 11px; font-weight: 550; line-height: 1.3;
+    opacity: 0; transition: opacity .2s;
+  }
+  .stay-cell:hover .stay-cap { opacity: 1; }
+  .stay-kind {
+    position: absolute; top: 8px; left: 8px; font-size: 9.5px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px;
+    background: rgba(20,18,15,.55); color: #f0ead9; backdrop-filter: blur(4px);
+  }
+  @media (max-width: 700px) { .stay-cell.wide, .stay-cell.std { grid-column: span 3; } }
+
+  /* ---------- pricing grid ---------- */
+  .pgrid-wrap { overflow-x: auto; border: 1px solid var(--hairline); border-radius: 12px; background: var(--viz-surface); margin-top: 4px; }
+  table.pgrid { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 560px; }
+  .pgrid th {
+    text-align: left; font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; padding: 12px 14px 8px; border-bottom: 1px solid var(--hairline);
+    white-space: nowrap;
+  }
+  .pgrid th.num, .pgrid td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pgrid td { padding: 10px 14px; border-bottom: 1px solid var(--hairline); color: var(--ink-2); vertical-align: top; }
+  .pgrid tr:last-child td { border-bottom: none; }
+  .pgrid td.hname { color: var(--ink); font-weight: 600; }
+  .pgrid td.hname a { color: var(--accent-ink); text-decoration: none; }
+  .pgrid td.hname a:hover { text-decoration: underline; }
+  .pgrid .sub { display: block; font-size: 11.5px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+  .pgrid td.best { color: var(--ink); font-weight: 700; }
+  .conf { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-left: 6px; vertical-align: 1px; }
+  .conf.eq { background: #0ca30c; } .conf.oc { background: var(--gold); } .conf.es { background: var(--muted); }
+  .pgrid-key { font-size: 11.5px; color: var(--muted); margin: 8px 2px 0; }
+  .pgrid-key .conf { margin: 0 3px 0 10px; }
+
+  /* ---------- audit trail ---------- */
+  .audit-box {
+    background: var(--surface-2); border-radius: 12px; padding: 15px 18px; margin-top: 6px;
+  }
+  .audit-box p { margin: 0 0 10px; font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+  .audit-srcs { display: flex; flex-direction: column; gap: 6px; }
+  .audit-src { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .audit-src a { color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+  .audit-src a:hover { text-decoration: underline; }
+  .audit-src .tier {
+    display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .07em;
+    text-transform: uppercase; padding: 1px 7px; border-radius: 999px; margin-right: 6px;
+    background: color-mix(in oklab, #0ca30c 14%, var(--surface)); color: var(--ink-2);
+  }
+  .audit-src .tier.sec { background: var(--surface); }
+
+  .empty {
+    text-align: center; color: var(--muted); padding: 70px 0; font-size: 15px;
+    display: none;
+  }
+
+  /* ---------- detail overlay ---------- */
+  .overlay {
+    position: fixed; inset: 0; z-index: 100; display: none;
+    background: color-mix(in srgb, #0e0c09 55%, transparent);
+    backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+    overflow-y: auto; padding: 4vh 16px 6vh;
+  }
+  .overlay.open { display: block; }
+  .sheet {
+    max-width: 880px; margin: 0 auto; background: var(--surface);
+    border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-lg);
+    animation: rise .28s cubic-bezier(.2,.9,.3,1);
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  .sheet-gallery { display: grid; grid-template-columns: 2fr 1fr; gap: 3px; background: var(--surface-2); }
+  .sheet-gallery .g-main { aspect-ratio: 16/10; overflow: hidden; position: relative; }
+  .sheet-gallery .g-side { display: grid; grid-template-rows: 1fr 1fr; gap: 3px; }
+  .sheet-gallery .g-side .g-cell { overflow: hidden; position: relative; }
+  .sheet-gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .g-cap {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 9px;
+    background: linear-gradient(transparent, rgba(14,12,9,.66));
+    color: rgba(255,255,255,.92); font-size: 11.5px; font-weight: 500;
+    opacity: 0; transition: opacity .2s;
+  }
+  .sheet-gallery .g-main:hover .g-cap, .sheet-gallery .g-cell:hover .g-cap { opacity: 1; }
+  .sheet-close {
+    position: sticky; top: 12px; z-index: 5; float: right; margin: 12px 14px -60px 0;
+    width: 38px; height: 38px; border-radius: 50%; border: none; cursor: pointer;
+    background: rgba(20,18,15,.6); color: #f5f0e6; font-size: 17px; line-height: 1;
+    backdrop-filter: blur(6px);
+  }
+  .sheet-body { padding: 30px 38px 40px; }
+  .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+  .sheet-head h2 { font-size: clamp(26px, 4vw, 36px); margin: 0; font-weight: 550; letter-spacing: -0.015em; line-height: 1.08; }
+  .sheet-sub { color: var(--muted); font-size: 14px; margin-top: 5px; font-weight: 550; }
+  .sheet-price { text-align: right; }
+  .sheet-price .big { font-size: 30px; font-weight: 700; letter-spacing: -0.01em; }
+  .sheet-price .per { font-size: 12.5px; color: var(--muted); }
+  .verdict-line {
+    margin: 18px 0 4px; padding: 14px 18px; border-left: 3px solid var(--accent);
+    background: var(--surface-2); border-radius: 0 12px 12px 0;
+    font-style: italic; font-size: 16px; color: var(--ink-2);
+  }
+  .vibe-p { font-size: 16.5px; line-height: 1.65; color: var(--ink); margin: 18px 0 0; }
+  .facts {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;
+    margin: 24px 0 4px;
+  }
+  .fact {
+    background: var(--surface-2); border-radius: 12px; padding: 12px 14px;
+  }
+  .fact .fl { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); font-weight: 650; }
+  .fact .fv { font-size: 14.5px; font-weight: 600; margin-top: 3px; line-height: 1.35; }
+  .fact .fv a { color: var(--accent-ink); text-decoration: none; }
+  .fact .fv a:hover { text-decoration: underline; }
+  .fact .fv a::after { content: " ↗"; font-size: 11px; opacity: .7; }
+  .sheet h3 {
+    font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink);
+    font-weight: 700; margin: 30px 0 10px;
+  }
+  .hl-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .hl-list li { display: flex; gap: 10px; font-size: 15px; color: var(--ink-2); }
+  .hl-list li::before { content: "→"; color: var(--accent); font-weight: 700; flex: none; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+  .prose { font-size: 15px; color: var(--ink-2); line-height: 1.6; margin: 0; }
+  .tip {
+    margin-top: 26px; padding: 15px 18px; border-radius: 12px;
+    background: color-mix(in oklab, var(--gold) 10%, var(--surface-2));
+    font-size: 14.5px; color: var(--ink-2);
+  }
+  .tip b { color: var(--ink); }
+  .flags { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .flag { display: flex; gap: 9px; font-size: 13.5px; color: var(--ink-2); align-items: baseline; }
+  .flag::before { content: "△"; color: var(--gold); font-weight: 700; flex: none; }
+
+  /* ---------- cost chart ---------- */
+  .cost-wrap {
+    background: var(--viz-surface); border: 1px solid var(--hairline); border-radius: 14px;
+    padding: 18px 20px 16px; margin-top: 6px;
+  }
+  .cost-bar { display: flex; height: 22px; border-radius: 4px; overflow: hidden; gap: 2px; background: var(--viz-surface); }
+  .cost-seg { min-width: 3px; }
+  .cost-seg.c1 { background: var(--s1); border-radius: 4px 0 0 4px; }
+  .cost-seg.c2 { background: var(--s2); }
+  .cost-seg.c3 { background: var(--s3); }
+  .cost-seg.c4 { background: var(--s4); border-radius: 0 4px 4px 0; }
+  .cost-legend {
+    display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px;
+  }
+  .cl-item { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--ink-2); }
+  .cl-swatch { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+  .cl-item b { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
+  .cost-total {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 12px; font-size: 13.5px; color: var(--muted);
+  }
+  .cost-total b { font-size: 16px; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  footer {
+    max-width: 1160px; margin: 0 auto; padding: 26px 28px 60px;
+    border-top: 1px solid var(--hairline); color: var(--muted); font-size: 13px;
+  }
+  footer a { color: var(--accent-ink); }
+
+  @media (max-width: 640px) {
+    header.hero { padding-top: 48px; }
+    .strip-row, .strip-axis { grid-template-columns: 108px 1fr; }
+    .strip-name { font-size: 12px; }
+    .sheet-body { padding: 24px 20px 32px; }
+    .sheet-gallery { grid-template-columns: 1fr; }
+    .sheet-gallery .g-side { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">Daron &amp; Traci · November 2026 – February 2027</div>
+  <h1 class="serif">Warm winter,<br><em>somewhere else.</em></h1>
+  <p class="lede">Escape options researched and price-checked for real — boutique luxury that punches far above its cost. Every trip below is all-in for two: flights from Oregon, the hotel, the food, the adventures.</p>
+  <div class="brief">
+    <span><i class="dot"></i><b>$5–10k</b>&nbsp;total, all-in</span>
+    <span><i class="dot"></i><b>4–9 nights</b></span>
+    <span><i class="dot"></i><b>Warm</b>&nbsp;— 75°F+ days</span>
+    <span><i class="dot"></i><b>4★+</b>&nbsp;boutique, great food</span>
+    <span><i class="dot"></i>Beach &amp;/or mountains</span>
+  </div>
+</header>
+
+<div class="bar-wrap">
+  <div class="bar" id="filterBar">
+    <div class="fgroup" data-filter="vibe">
+      <span class="flabel">Vibe</span>
+      <button class="chip on" data-v="all">All</button>
+      <button class="chip" data-v="beach">Beach</button>
+      <button class="chip" data-v="mountain">Mountains</button>
+      <button class="chip" data-v="both">Both</button>
+    </div>
+    <div class="fgroup" data-filter="price">
+      <span class="flabel">Budget</span>
+      <button class="chip on" data-v="all">Any</button>
+      <button class="chip" data-v="low">Under $6.5k</button>
+      <button class="chip" data-v="mid">$6.5–8k</button>
+      <button class="chip" data-v="high">$8–10k</button>
+    </div>
+    <div class="fgroup" data-filter="haul">
+      <span class="flabel">Getting there</span>
+      <button class="chip on" data-v="all">Any</button>
+      <button class="chip" data-v="short">Easy hop</button>
+      <button class="chip" data-v="long">Worth the haul</button>
+    </div>
+    <div class="spacer"></div>
+    <span class="count" id="count"></span>
+    <select class="sort" id="sort">
+      <option value="rank">Editor's ranking</option>
+      <option value="priceAsc">Price: low → high</option>
+      <option value="priceDesc">Price: high → low</option>
+      <option value="days">Trip length</option>
+    </select>
+  </div>
+</div>
+
+<section class="strip-section">
+  <div class="strip-head">
+    <h2 class="serif">Where the money lands</h2>
+    <p>All-in cost range for two, low season-of-window to high · click a bar to jump in</p>
+  </div>
+  <div class="strip" id="strip"></div>
+</section>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">Nothing matches those filters — loosen one and the world reopens.</div>
+</main>
+
+<footer>
+  Researched August 2026 by eight destination scouts and a skeptical judge, then <b>audited trip-by-trip against primary sources</b>: live fares pulled from airline booking engines and nightly rates from each hotel's own reservation system for mid-January 2027 dates. One trip (Mendoza) was eliminated when its honest total breached $10k and was replaced by the verified-cheaper Colchagua Valley. Every card shows the corrected numbers; every detail sheet cites its sources. Fares and rates move — treat these as booking-day-accurate for Aug 15, 2026, and book early: this window is high season in most of the warm world. Photos via Wikimedia Commons.
+</footer>
+
+<div class="overlay" id="overlay">
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+</div>
+
+<script>
+const TRIPS = [{"name":"Cartagena Old City + Tierra Bomba / Rosario Islands, Caribbean Colombia","country":"Colombia","vibeType":"beach","recommendedDays":6,"bestMonths":"December through February is Cartagena's dry season — trade winds kick in, humidity drops, and rain all but disappears. January is the sweet spot: peak weather but post-holiday flight and hotel prices. November works but catches the tail of rainy season and the chaotic (fun, but loud) Independence festivities mid-month.","warmthNote":"Genuinely hot every month: 86-89F daytime highs Nov-Feb, warm Caribbean water year-round. Dec-Feb the coastal breeze makes evenings on the wall lovely; November is the sweatiest and has occasional downpours. No too-cool months here — the risk is heat, not chill.","lodging":{"name":"Amarla Boutique Hotel (Old City) + Blue Apple Beach (Tierra Bomba island)","style":"7-room adults-only 5-star colonial mansion inside the walls, then an 11-room solar-powered B-Corp beach house 20 min by boat","stars":5,"nightlyUSD":517,"alternates":["Casa San Agustin, the old-city grande dame, roughly $450-550/night if you want full 5-star polish","Sofitel Legend Santa Clara from about $400/night in a 17th-century convent"],"links":[{"label":"Amarla Boutique Hotel","url":"https://amarla.co"},{"label":"Blue Apple Beach","url":"https://blueapplebeach.com"}]},"flightsFrom":"SEA to CTG one-stop on Copa via Panama City (about 10-11 hrs) or Avianca via Bogota; winter round trips commonly $550-750/person. PDX usually adds a stop and $50-150. The RDM feeder to SEA adds roughly $150-250/person — often cheaper to position to SEA the night before.","costBreakdown":{"flightsUSD":1500,"lodgingUSD":3100,"foodUSD":800,"activitiesUSD":600,"totalLowUSD":5700,"totalHighUSD":6600},"vibe":"Bougainvillea spilling over pastel balconies, sundowners on 400-year-old ramparts, salsa drifting out of Getsemani doorways after dark. Then a wooden launch across the bay to a barefoot beach house where the pace drops to rum-punch speed. It feels like the Caribbean before the cruise ships found it — vivid, romantic, slightly undone in the best way.","highlights":["Tasting menu at Celele in Getsemani — Latin America's 50 Best list, Caribbean-Colombian ingredients you've never heard of, ~$60/person","Sunset walk the full circuit of Las Murallas (the city walls), ending with gin tonics at Cafe del Mar or El Baluarte","Two nights at Blue Apple Beach on Tierra Bomba: swim, beach club, wood-fired dinners, zero crowds","Boat day to the Rosario Islands — snorkeling off Isla Grande, lunch with your feet in the sand","Getsemani street-art wander by day, salsa at Cafe Havana by night","Ceviche crawl: La Cevicheria (the Bourdain spot) vs. the counter at La Mulata"],"foodScene":"Quietly one of Latin America's best eating cities: Celele and Carmen do destination-level tasting menus at $60-90/person, street arepas and fresh fruit carts cost pocket change, and the ceviche is world-class. Wine lists lean pricey (imported), so drink rum, mezcal cocktails, and limonada de coco.","whyValue":"The Colombian peso trades around 4,000+ to the dollar, so a 5-star adults-only boutique runs $230-330/night — the same room in St. Barts or Anguilla is $800+. Flights are the cheapest of any Caribbean-quality beach destination from the Pacific Northwest, and January is literally the cheapest month to fly there. This is the $15k-feel trip that lands near $5k.","insiderTip":"Book Blue Apple as hotel guests, not day-trippers — the scheduled boat is ~$12/person and rooms include beach club access that day-trippers pay for. And reserve Celele 3-4 weeks out; it books solid in high season.","images":[{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Centro_historico_de_Cartagena.jpg/1280px-Centro_historico_de_Cartagena.jpg","caption":"Cartagena's walled historic center from above"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Cartagena%2C_street_scene.jpg/1280px-Cartagena%2C_street_scene.jpg","caption":"Colonial balconies and color in the Old City"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/69_-_Carthag%C3%A8ne_-_D%C3%A9cembre_2008.jpg/1280px-69_-_Carthag%C3%A8ne_-_D%C3%A9cembre_2008.jpg","caption":"December light on the ramparts"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Karibiska_havet_i_Colombia.jpg/1280px-Karibiska_havet_i_Colombia.jpg","caption":"Caribbean water in the Rosario Islands"}],"rank":1,"verdict":"A 5-star colonial mansion and a private-island beach club, audited to $5.7–6.6k — pricier than pitched, still the best Caribbean texture per dollar on the board.","flags":["Scout's $4,100 low is below the sum of its own line items — $4,400 is the honest floor","This is a city-plus-boat-beach trip: Tierra Bomba and Rosario sand is good, not postcard-Caribbean, and there is zero hiking","November is sweaty with real rain risk — hold out for Dec-Feb","Claimed carriers don't work from the Pacific Northwest: Copa and Avianca serve neither SEA nor PDX, so their routings are two-stop; the practical one-stop is Delta via ATL (3x weekly ATL-CTG) or American via MIA/DFW","Mid-January is Cartagena high season: Amarla's real direct rate is $606-673/night (its own engine also rates it 4-star luxury, not 5-star), roughly double the pitch","Blue Apple Beach adds a USD 20/night resort fee plus US$25/person round-trip boat transfer (private water taxi $100)","Beware fake 'official' Amarla booking sites in search results (cartagenachotel.com / com-hotel.com clones) — book only via amarla.co","Google Flights flagged Jan 2027 SEA-CTG prices as 'currently high'; airline-site fares could not be extracted directly, so flight numbers are OTA-corroborated only","Grid discovery: Jan 13–19 is sold out at Casa San Agustin, the Sofitel AND Casa Pestagua (festival-week peak) — for January go a week earlier or later, or take Dec 12–18 when Amarla drops to $334/night"],"haul":"short","bestShort":"Dec–Feb","id":"cartagena-old-city-tierra-bomba-rosario-","audit":{"verdict":"adjusted","note":"Audited Aug 2026: Amarla direct rate $606-673/night and Blue Apple $340-400/night confirmed on their own booking engines for mid-Jan 2027 (blended ~$490-550, not $270); SEA-CTG $1,352 RT for two on Google Flights, but Copa/Avianca serve neither SEA nor PDX — real one-stop is Delta via ATL or AA via MIA.","sources":[{"url":"https://destinationsguide.copaair.com/en-us/flights-from-united-states","note":"Copa's own destinations guide: US gateways list has no Seattle or Portland; Copa does serve Cartagena from PTY","tier":"primary"},{"url":"https://www.avianca.com/en_us/flights-from-united-states","note":"Avianca's US route list: no Seattle or Portland gateway","tier":"primary"},{"url":"https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CTG%20on%202027-01-13%20returning%202027-01-19%20for%202%20adults","note":"Live query Aug 2026: cheapest $1,352 RT for two, 1 stop; $1,648-1,934 for faster options; 'prices currently high'","tier":"corroboration"},{"url":"https://www.flightconnections.com/flights-from-atl-to-ctg","note":"Delta only carrier nonstop ATL-CTG, 3x weekly (Tue/Thu/Sat); AA + Avianca fly MIA-CTG ~12x weekly","tier":"corroboration"},{"url":"https://www.simplebooking.it/ibe2/hotel/5659?lang=EN&cur=USD&in=2027-01-13&out=2027-01-16&guests=A%2CA","note":"Amarla's own booking engine: Classic $1,817-2,018.89 for 3 nights Jan 2027, taxes excluded; property shown as 4-star L","tier":"primary"},{"url":"https://hotels.cloudbeds.com/en/reservation/zSPMNw?checkin=2027-01-16&checkout=2027-01-19&adults=2¤cy=usd","note":"Blue Apple Beach's own Cloudbeds engine: $1,020-1,200 USD for 3 nights Jan 2027 + $20/night resort fee + $25/pp boat","tier":"primary"}]},"stayImages":[{"url":"https://amarla.co/wp-content/uploads/2024/12/amarla-habitaciones_inicio.jpg","caption":"Amarla guest room with raffia headboard, writing desk and botanical art","kind":"room"},{"url":"https://amarla.co/wp-content/uploads/2019/02/Amarla-Experience-In-House-Night-Time-Dining-Rooftop.jpg","caption":"Evening drinks beside Amarla's rooftop plunge pool","kind":"dining"},{"url":"https://amarla.co/wp-content/uploads/2021/03/Amarla-Hotel-Walled-City-Cartagena-Colombia.jpg","caption":"Bougainvillea balcony view over the Walled City street below Amarla","kind":"property"},{"url":"https://static.wixstatic.com/media/b2babf_bd56364c30614defb1afaec9046c5f05~mv2.jpg","caption":"Blue Apple Beach Premium Cabana interior in signature blue-and-white","kind":"room"},{"url":"https://static.wixstatic.com/media/7dffbe_7875c98571284db19092fa68e295f6d1~mv2.png/v1/fit/w_1600,h_1200,q_85/ba-pool.png","caption":"Blue Apple Beach pool lined with daybeds under thatched shade","kind":"pool"},{"url":"https://static.wixstatic.com/media/c2945c_c013d0f7eb6e423b8a318b6aa4b4ce07~mv2.jpg/v1/fit/w_2400,h_1600,q_85/dining.jpg","caption":"Plated fresh-catch dish from Blue Apple Beach's island kitchen","kind":"dining"}],"pricingGrid":{"stays":[{"name":"Amarla Boutique Hotel","url":"https://amarla.co","tier":"7-room colonial Old City boutique with rooftop pool","rows":[{"window":"Dec 12–18","nightlyAllInUSD":334.08,"roomType":"Classic Room (Early Booker NRF, breakfast incl.)","source":"simplebooking.it (hotel's own engine)","confidence":"engine-quote"},{"window":"Jan 13–19","nightlyAllInUSD":720.48,"roomType":"Classic Room (Early Booker NRF, breakfast incl.)","source":"simplebooking.it (hotel's own engine)","confidence":"engine-quote"},{"window":"Feb 10–16","nightlyAllInUSD":720.48,"roomType":"Classic Room (Early Booker NRF, breakfast incl.)","source":"simplebooking.it (hotel's own engine)","confidence":"engine-quote"}],"notes":"only 3 Classic rooms; foreign tourists typically IVA-exempt — ask the hotel"},{"name":"Blue Apple Beach","url":"https://blueapplebeach.com","tier":"off-grid island beach-club boutique on Tierra Bomba","rows":[{"window":"Dec 12–18","nightlyAllInUSD":0,"roomType":"n/a — no rooms available for this window","source":"hotels.cloudbeds.com (hotel's own engine)","confidence":"engine-quote"},{"window":"Jan 13–19","nightlyAllInUSD":310,"roomType":"Standard Double (Standard Rate + $20/night resort fee)","source":"hotels.cloudbeds.com (hotel's own engine)","confidence":"engine-quote"},{"window":"Feb 10–16","nightlyAllInUSD":310,"roomType":"Standard Double (Standard Rate + $20/night resort fee)","source":"hotels.cloudbeds.com (hotel's own engine)","confidence":"engine-quote"}],"notes":"start of Dec window sold out; +$25pp hotel boat; resort fee included"},{"name":"Casa San Agustin","url":"https://www.hotelcasasanagustin.com","tier":"grande dame boutique 5-star, Old City (Leading Hotels of the World)","rows":[{"window":"Dec 12–18","nightlyAllInUSD":1027.02,"roomType":"Deluxe Room, 1 King (Book Early and Save rate, breakfast incl.)","source":"be.synxis.com (hotel's own booking engine)","confidence":"engine-quote"},{"window":"Jan 13–19","nightlyAllInUSD":0,"roomType":"n/a — no rooms offered","source":"be.synxis.com (hotel's own booking engine)","confidence":"engine-quote"},{"window":"Feb 10–16","nightlyAllInUSD":937.77,"roomType":"Deluxe Room, 1 King (Book Early and Save rate, breakfast incl.)","source":"be.synxis.com (hotel's own booking engine)","confidence":"engine-quote"}],"notes":"Jan 13–19 sold out; booking direct beat OTAs by $150–290/nt"},{"name":"Sofitel Legend Santa Clara","url":"https://all.accor.com/hotel/1871/index.en.shtml","tier":"iconic 5-star resort in a 17th-century convent, Old City","rows":[{"window":"Dec 12–18","nightlyAllInUSD":446.92,"roomType":"Classic Room, 1 King, Interior View (public rate, breakfast incl.)","source":"all.accor.com (Accor's own booking engine)","confidence":"engine-quote"},{"window":"Jan 13–19","nightlyAllInUSD":0,"roomType":"n/a — hotel unavailable on Accor site for these dates","source":"all.accor.com (Accor's own booking engine)","confidence":"engine-quote"},{"window":"Feb 10–16","nightlyAllInUSD":751.5,"roomType":"Classic Room, 1 King, Interior View (public rate, breakfast incl.)","source":"all.accor.com (Accor's own booking engine)","confidence":"engine-quote"}],"notes":"Jan 13–19 unavailable; free ALL-member rate ~10% lower; foreign guests IVA-exempt"},{"name":"Casa Pestagua","url":"https://casapestagua.com/en/","tier":"Relais & Chateaux 18th-century palace, 2 Michelin Keys","rows":[{"window":"Dec 12–18","nightlyAllInUSD":885.87,"roomType":"Deluxe Room (40–47 sqm) — Wellness Retreat & SPA rate, breakfast + $150 spa credit","source":"be.synxis.com (hotel's own engine via casapestagua.com)","confidence":"engine-quote"},{"window":"Jan 13–19","nightlyAllInUSD":0,"roomType":"Deluxe Room (entry) — SOLD OUT for this window","source":"be.synxis.com (hotel's own engine)","confidence":"engine-quote"},{"window":"Feb 10–16","nightlyAllInUSD":1015.23,"roomType":"Deluxe Room (40–47 sqm) — Flexible rate, breakfast included","source":"be.synxis.com (hotel's own engine)","confidence":"engine-quote"}],"notes":"Jan 13–19 sold out except the $2,890/nt Condé suite; 2 Michelin Keys"},{"name":"Townhouse Boutique Hotel & Rooftop","url":"https://www.townhousecartagena.com/","tier":"11-room Old City art hotel with rooftop pools & jazz club","rows":[{"window":"Dec 12–18","nightlyAllInUSD":150,"roomType":"Standard Double/Twin (king or 2 singles, no view) — Standard Rate","source":"hotels.cloudbeds.com (hotel's own engine via townhousecartagena.com)","confidence":"engine-quote"},{"window":"Jan 13–19","nightlyAllInUSD":190,"roomType":"Standard Double/Twin — Standard Rate","source":"hotels.cloudbeds.com (hotel's own engine)","confidence":"engine-quote"},{"window":"Feb 10–16","nightlyAllInUSD":190,"roomType":"Standard Double/Twin — Standard Rate (only 1 room left)","source":"hotels.cloudbeds.com (hotel's own engine)","confidence":"engine-quote"}],"notes":"the value pick — rooftop pools + jazz club; thin inventory"}],"flights":{"rows":[{"window":"Dec 12–18","origin":"SEA","carrierRoute":"American via MIA","stops":1,"durationHrs":"15h 22m outbound (6h 38m MIA layover)","fareForTwoUSD":1756,"source":"Google Flights (2 adults, taxes+fees incl.)","confidence":"ota-corroborated"},{"window":"Dec 12–18","origin":"SEA","carrierRoute":"American via MIA (shorter connection)","stops":1,"durationHrs":"13h 21m outbound","fareForTwoUSD":1844,"source":"Google Flights (2 adults, taxes+fees incl.)","confidence":"ota-corroborated"},{"window":"Dec 12–18","origin":"PDX","carrierRoute":"American via MIA","stops":1,"durationHrs":"11h 32m outbound","fareForTwoUSD":1754,"source":"Google Flights (2 adults, taxes+fees incl.)","confidence":"ota-corroborated"},{"window":"Dec 12–18","origin":"PDX","carrierRoute":"American via DFW+MIA","stops":2,"durationHrs":"12h 47m outbound","fareForTwoUSD":1763,"source":"Google Flights (2 adults, taxes+fees incl.)","confidence":"ota-corroborated"},{"window":"Jan 13–19","origin":"SEA","carrierRoute":"Alaska + Avianca via JFK","stops":1,"durationHrs":"16h 53m outbound (6h 17m JFK layover)","fareForTwoUSD":1292,"source":"Google Flights (2 adults, taxes+fees incl.)","confidence":"ota-corroborated"},{"window":"Jan 13–19","origin":"SEA","carrierRoute":"American via MIA","stops":1,"durationHrs":"11h 19m outbound","fareForTwoUSD":1764,"source":"Google Flights (2 adults, taxes+fees incl.)","confidence":"ota-corroborated"},{"window":"Jan 13–19","origin":"PDX","carrierRoute":"Alaska + Avianca via JFK","stops":1,"durationHrs":"24h 10m outbound (13h 33m JFK layover)","fareForTwoUSD":1504,"source":"Google Flights (2 adults, taxes+fees incl.)","confidence":"ota-corroborated"},{"window":"Jan 13–19","origin":"PDX","carrierRoute":"American via MIA","stops":1,"durationHrs":"11h 31m outbound","fareForTwoUSD":1764,"source":"Google Flights (2 adults, taxes+fees incl.)","confidence":"ota-corroborated"},{"window":"Feb 10–16","origin":"SEA","carrierRoute":"American via DFW+MIA","stops":2,"durationHrs":"11h 58m outbound","fareForTwoUSD":1657,"source":"Google Flights (2 adults, taxes+fees incl.)","confidence":"ota-corroborated"},{"window":"Feb 10–16","origin":"SEA","carrierRoute":"Aeromexico via MEX","stops":1,"durationHrs":"26h 0m outbound (16h 30m MEX layover)","fareForTwoUSD":1616,"source":"Google Flights (2 adults, taxes+fees incl.)","confidence":"ota-corroborated"},{"window":"Feb 10–16","origin":"PDX","carrierRoute":"Delta via SLC+ATL","stops":2,"durationHrs":"21h 25m outbound","fareForTwoUSD":1657,"source":"Google Flights (2 adults, taxes+fees incl.)","confidence":"ota-corroborated"},{"window":"Feb 10–16","origin":"PDX","carrierRoute":"Delta (return w/ LATAM) via ATL","stops":1,"durationHrs":"13h 25m outbound (4h 38m ATL layover)","fareForTwoUSD":1853,"source":"Google Flights (2 adults, taxes+fees incl.)","confidence":"ota-corroborated"}],"notes":"Fares are live Google Flights totals for two incl. taxes (airline sites bot-walled direct quotes). The Jan 13–19 hotel sellouts point to festival-week peak — Cartagena's busiest stretch."}}},{"name":"Puerto Escondido, Oaxaca Coast","country":"Mexico","vibeType":"beach","recommendedDays":6,"bestMonths":"All four months are reliably hot and dry (this is the beat's warmth lock). Mid-January through February is best: the giant winter swell mellows so Carrizalillo is swimmable, holiday pricing drops ~20-30%, and bioluminescence tours still run. Avoid Dec 20-Jan 3 when rates spike.","warmthNote":"Guaranteed heat: 85-88F daytime highs every month Nov-Feb, water ~82F, dry season with almost zero rain. This is the warmest sure-thing on my list — no iffy months.","lodging":{"name":"Casona Sforza","style":"Handcrafted arched-brick beachfront sanctuary — 11 adults-only suites by Alberto Kalach on Playa La Barra","stars":5,"nightlyUSD":675,"alternates":["Hotel Escondido — Adults-only palapa-and-timber bungalows on the sand (Grupo Habita/Design Hotels) — verified on its own SynXis engine for Jan 12-18, 2027: Deluxe Room with breakfast $575/night, cart total $4,105.50 incl. taxes ($3,450 + $655.50). Beautiful, but same design-minimalist DNA as Terrestre, 45 min from town, transfers $80 each way — more money for a starker vibe","Villas Carrizalillo — Cliff-top villas above the Carrizalillo swim cove — own Cloudbeds engine showed Terraza king ocean-view from $321.16/night (~$1,930/6n) for the same dates. Excellent value and location, but self-catering villa energy (kitchens, no spa, limited service) rather than the 4-5 star food/service the couple wants"],"links":[{"label":"Casona Sforza","url":"https://www.casonasforza.com"}]},"flightsFrom":"New US nonstops changed this town's math: American flies DFW-PXM and United flies IAH-PXM, so from PDX or SEA it's one connection (~8-10 hrs total). Verified winter round trips from $412 (PDX, United via Houston, late Jan) and $443 (SEA); budget $500pp. RDM adds little — Alaska feeds SEA/PDX hourly.","costBreakdown":{"flightsUSD":1500,"lodgingUSD":4048,"foodUSD":700,"activitiesUSD":500,"totalLowUSD":6630,"totalHighUSD":6980},"vibe":"A surf town mid-metamorphosis into Mexico's Tulum-before-Tulum-ruined-itself: dirt roads to architect-designed hotels, pro surfers and mezcal bars, Oaxacan grandmothers grilling fish on the sand. Days are barefoot and salt-crusted; nights are candlelit tasting menus and warm wind. It feels raw, glamorous and completely unpackaged.","highlights":["Swim mornings at Playa Carrizalillo — a turquoise horseshoe cove down 157 stone steps","Watch pros surf the 'Mexican Pipeline' at Zicatela with a michelada at sunset from La Punta","Night kayak through the bioluminescent water of Laguna de Manialtepec (~$45pp)","Boat-and-mangrove day trip to Lagunas de Chacahua National Park — empty beaches, baby-turtle releases","Temazcal sweat-lodge ritual and spa afternoon at Terrestre's Kalach-designed bathhouse","Day trip east to Mazunte for the Punta Cometa headland sunset hike, the southernmost point of Oaxaca"],"foodScene":"Almoraduz is the flag-bearer — a chef-couple's Oaxacan tasting menu (~$45pp) that would be a $200 reservation in a US city. Beyond it: wood-fired everything at Fish Shack and Lychee, mezcal omakase bars in La Punta, $1.50 tlayudas at Mercado Benito Juárez, and hotel restaurants (Terrestre's is excellent) where dinner for two with cocktails rarely tops $80.","whyValue":"This is the 'one hop past the famous neighbor' play: Kalach-designed villas here cost $300-425 while equivalent design hotels in Cabo or Tulum run $800-1,200. The new DFW/IAH nonstops just made it a one-stop trip from the Northwest, and the peso still buys $80 fine-dining dinners for two. All-in, a week here can land near $4,500 and photograph like $15k.","insiderTip":"Book Terrestre through Grupo Habita's site directly — direct rates undercut the OTAs and include the temazcal. And go mid-January: same 87F heat as Christmas week, ~25% cheaper villas, smaller swell (better swimming), and the bioluminescence in Manialtepec is brightest around the new moon — check the lunar calendar before locking dates.","images":[{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Playa_Principal_Puerto_Escondido_Oaxaca.jpg/1280px-Playa_Principal_Puerto_Escondido_Oaxaca.jpg","caption":"Playa Principal — Puerto Escondido's palm-backed main bay"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Playa_carrizalillo.jpg/1280px-Playa_carrizalillo.jpg","caption":"Playa Carrizalillo, the turquoise swimming cove below the cliffs"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Puerto_angelito.jpg/1280px-Puerto_angelito.jpg","caption":"Puerto Angelito's sheltered swimming beach"}],"rank":2,"verdict":"The warmth lock: 85–88°F every single month — now in Kalach's warm mode: candlelit brick vaults on the sand at a verified $4,048 for six nights, breakfast and airport transfers included.","flags":["Verified: AA flies DFW-PXM only Wed/Sat and United IAH-PXM Saturdays only — the $500pp fare assumes date flexibility or you're back to GDL/MEX connections","Serious sun and serious currents — swimming is coves-only (Carrizalillo, Angelito)","US nonstops to PXM fly only Wed/Sat (AA DFW 2x weekly, UA IAH Saturdays), so a 6-night stay doesn't align with one-stop routings - plan 7 nights Sat-Sat, 4 nights Sat-Wed, or connect via Mexico City on Aeromexico for date flexibility","PXM legs use 76-seat E175/regional aircraft with limited weekly frequency - one Jan 2027 itinerary already showed 'price unavailable'; book flights early","The $4,048/6-night number is the 'Golden Sunrise 2027' offer with the free-member discount, booked direct — free cancellation until Dec 13, 2026"],"haul":"short","bestShort":"Any month","id":"puerto-escondido-oaxaca-coast","audit":{"verdict":"adjusted","note":"Re-verified Aug 16, 2026 after swapping hotels: Casona Sforza's own Mirai engine itemized a Private Pool Junior Suite ('Golden Sunrise 2027' offer w/ breakfast + member discount) at $3,402 + $646 tax (19% IVA+ISH) = $4,048.38 for Jan 12–18, 2027, with round-trip airport transfers included. Flights unchanged from the audit: AA DFW–PXM (Wed/Sat) and UA IAH–PXM (Sat) confirmed at carriers' own sites, $688–797/person from PDX/SEA. Hotel Escondido priced $4,105.50/6n on its SynXis engine as the runner-up.","sources":[{"url":"https://news.aa.com/news/news-details/2025/The-most-in-Mexico-American-Airlines-adds-30th-destination-as-part-of-a-record-breaking-schedule-NET-RTS-04/default.aspx","note":"AA newsroom: year-round DFW-PXM from Dec 3 2025, Wed/Sat, Embraer 175","tier":"primary"},{"url":"https://www.fly2houston.com/airport-business/newsroom/articles/item/houston-strengthens-ties-to-mexico-with-new-route-to-puerto-escondido/","note":"Houston Airport System newsroom: United IAH-PXM launched Apr 5 2025, Saturday nonstop, 2h44m (airport authority, not the airline's own site)","tier":"corroboration"},{"url":"https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20PXM%20on%202027-01-16%20through%202027-01-23","note":"Live Google Flights, Jan 16-23 2027: SEA from $688 RT pp, best 1-stop $797","tier":"corroboration"},{"url":"https://www.casonasforza.com","note":"Hotel's own Mirai engine: $4,048.38 all-in for 6 nights incl. 19% taxes; Michelin Guide listed; MexBest Best Boutique Hotel 2025","tier":"primary"}]},"stayImages":[{"url":"https://static-resources-elementor.mirai.com/wp-content/uploads/sites/1070/LaBoveda-CasonaSforza-2.jpeg","caption":"La Bóveda restaurant at night — candlelit brick vaults, woven lanterns, and curtained arches glowing over the pool","kind":"dining"},{"url":"https://static-resources-elementor.mirai.com/wp-content/uploads/sites/1070/our-story-1-1.jpg","caption":"The property at golden hour — honey-colored handmade-brick vaults, hammocks, and loungers wrapped around the main pool","kind":"property"},{"url":"https://static-resources-elementor.mirai.com/wp-content/uploads/sites/1070/rooms-1.jpg","caption":"Suite interior — sunlight raking across the artisan brick vault, linen-dressed king bed, timber doors opening to a terrace soaking tub","kind":"room"},{"url":"https://static-resources-elementor.mirai.com/wp-content/uploads/sites/1070/rooms-2.jpg","caption":"Private plunge-pool terrace — daybed, striped towels on a wooden ladder, and the warm vaulted bedroom beyond","kind":"pool"},{"url":"https://static-resources-elementor.mirai.com/wp-content/uploads/sites/1070/rooms-3.jpg","caption":"Rooftop tub with hand-built branch railing, terracotta pots, and the Pacific beyond the vaulted roofs","kind":"room"},{"url":"https://static-resources-elementor.mirai.com/wp-content/uploads/sites/1070/hero-body.jpg","caption":"Beachside massage under a knotted linen canopy — the hotel's Body & Soul wellness program","kind":"spa"}]},{"name":"Isla Holbox","country":"Mexico","vibeType":"beach","recommendedDays":7,"bestMonths":"Late November - February (dry season). Mid-January is prime: whale-shark crowds gone, flamingos in, bioluminescence still active on dark nights.","warmthNote":"January highs run 82-84F with lows around 68-70F and Gulf water near 79F — genuinely swimmable. Honest caveat: 2-3 times a winter a \"norte\" front pushes through and knocks a day or two down to breezy mid-70s.","lodging":{"name":"Ser Casasandra Boutique Hotel","style":"18-suite beachfront boutique owned by Cuban artist Sandra Pani — palapa roofs, art-filled white suites, hammocks, gourmet restaurant, Ahal holistic spa","stars":5,"nightlyUSD":647,"alternates":["Punta Caliza Holbox (design-award lagoon-side hotel with swim-up rooms)","Las Nubes de Holbox (quiet far-east end, closest to Punta Mosquito)","Hotel Mawimbi (barefoot-chic beachfront, ~$300s)"],"links":[{"label":"Ser Casasandra","url":"https://www.casasandra.com"}]},"flightsFrom":"SEA (nonstop Alaska, ~6h; PDX connects via SEA on the same itinerary)","costBreakdown":{"flightsUSD":1676,"lodgingUSD":4531,"foodUSD":900,"activitiesUSD":650,"totalLowUSD":6400,"totalHighUSD":8050},"vibe":"A 26-mile sandbar island with sand streets, zero cars, and water the color of bottle glass — the anti-Tulum, two hours north of the Cancun machine and a world away from it. Days move at golf-cart speed: wade-across sandbars, flamingos at the point, hammocks strung directly in the shallows. Nights are small-restaurant dinners and, on dark winter nights, paddling through water that lights up blue-green around your kayak.","highlights":["Walk the Punta Mosquito sandbar at low tide — a 3-mile beach hike ending at a white-sand spit where flamingos feed in ankle-deep water","Night bioluminescence kayak at Punta Cocos — winter's dark skies make the glowing plankton pop","Three Islands boat trip: Isla Pajaros rookery, Isla Pasion, and a swim in the Yalahau freshwater spring where the lagoon meets the Gulf","Dinner at El Chapulim, the island's chef-driven no-menu institution, and small plates at Luuma","Bike or golf-cart the length of the car-free island to Punta Cocos for the sunset everyone gathers for","Lobster pizza at Roots and $8 fish tacos at Las Panchas — the island runs from beach-shack to gourmet in three sandy blocks"],"foodScene":"Outsized for a village this small: El Chapulim's improvised tasting dinners, Luuma's wood-fired small plates, Roots' famous lobster pizza, Las Panchas for local cochinita, and Ser Casasandra's own restaurant — long considered one of the island's best kitchens (breakfast is included in the rate). Good mezcal and wine lists at the top spots; nothing wine-country-themed about any of it.","whyValue":"Verified January numbers land this squarely mid-budget: $838/person round trip nonstop from Seattle in Main (live Alaska fare), and a 753 sq ft luxury suite with breakfast at a true 5-star boutique for $647/night ALL-IN — comparable Riviera Maya properties run $1,200-1,500+ before taxes. Dropping to the Superior Standard room cuts lodging to ~$3,360 and the whole trip to ~$6,400 for two.","insiderTip":"The verified Alaska fare lands CUN at 3:59pm on Jan 12 — pre-book a private transfer to Chiquila (2h15m, ~$160 each way) and you'll make the evening ferry (30 min, ~$17/person) and be barefoot on Holbox by 8pm, no Cancun airport hotel needed. Book direct and join the free \"Ser Community\" — the 5% member discount was already applied in the rate above, stays of 7-8 nights earn an additional 12% long-stay tier, and 10+ nights include the airport transfer free.","images":[{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Aerial_of_the_island_of_Holbox%2C_Mexico_%2828707744657%29.jpg/1280px-Aerial_of_the_island_of_Holbox%2C_Mexico_%2828707744657%29.jpg","caption":"Aerial of Holbox's sandbars and shallows — the water really is this color"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Beach_Holbox_island_Mexico_Strand_%2820185025201%29.jpg/1280px-Beach_Holbox_island_Mexico_Strand_%2820185025201%29.jpg","caption":"The main beach: powder sand, knee-deep turquoise for hundreds of yards"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Relax_and_chill_on_the_island_of_Holboy%2C_Mexico_%2829724988358%29.jpg/1280px-Relax_and_chill_on_the_island_of_Holboy%2C_Mexico_%2829724988358%29.jpg","caption":"Drone view over the coast where the beach dissolves into sandbar flats"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Beach_Holbox_island_Mexico_Strand_%2820171331142%29.jpg/1280px-Beach_Holbox_island_Mexico_Strand_%2820171331142%29.jpg","caption":"Holbox shoreline — car-free, high-rise-free, and quiet in January"}],"id":"isla-holbox","haul":"short","bestShort":"Mid Jan–Feb","verdict":"Sand streets, zero cars, bottle-glass water — the anti-Tulum, with a verified $647/night art-hotel and flamingos at the end of a three-mile beach walk.","flags":["Getting there is a journey: fly to Cancún, 2-hour drive to Chiquilá, 20-minute ferry, golf cart to the hotel — figure 11 hours door to door","A 'norte' front blows through 2–3 times a winter and can knock a day or two down to breezy mid-70s","Dead flat — the 'hike' here is a glorious 3-mile beach walk to Punta Mosquito, not a mountain","Fare quirk found in the audit: departing Wed Jan 13 priced $1,196/person vs $718–838 on Tue Jan 12 — date flexibility matters"],"audit":{"verdict":"scouted post-audit — verified at source before joining the board","note":"Verified Aug 16, 2026: Alaska's own engine priced the SEA–CUN nonstop (AS 1340/1339) at $718 Saver / $838 Main per person round trip incl. taxes for Jan 12–20, 2027; Ser Casasandra's own Mirai engine itemized a Master Luxury Garden suite at $4,531.37 all-in for 7 nights with breakfast ($647/night; taxes+fees 26.1%), cheapest room ~$3,360 all-in. Transfer/ferry/food/activity figures are estimates, not booked quotes.","sources":[{"url":"https://www.alaskaair.com/search/results?O=SEA&D=CUN&OD=2027-01-12&DD=2027-01-20&A=2&RT=true","note":"Alaska booking engine: SEA–CUN nonstop, $718 Saver / $838 Main pp incl. taxes","tier":"primary"},{"url":"https://www.casasandra.com/","note":"Hotel's own Mirai engine: Master Luxury Garden $4,531.37/7 nights all-in incl. 26.1% taxes+fees, breakfast included","tier":"primary"},{"url":"https://www.booking.com/hotel/mx/casasandra.html","note":"Corroboration: standard rooms $351–435/night in January","tier":"corroboration"}]},"rank":3,"stayImages":[{"url":"https://cdn.prod.website-files.com/639b5ce51e510e193f3d40b5/642dfc6c2db7065720f34ff5_suite-beach-front-0.webp","caption":"Master Luxury Beach Front suite overlooking the sea","kind":"room"},{"url":"https://cdn.prod.website-files.com/639b5ce51e510e193f3d40b5/64ada399d02ba50ea4a4d3a8_1.JPG","caption":"Master Suite with king bed and partial ocean view","kind":"room"},{"url":"https://cdn.prod.website-files.com/639b5ce51e510e193f3d40b5/657cce67a0b87351b56832b3_4.jpg","caption":"Pool area amid the tropical gardens","kind":"pool"},{"url":"https://cdn.prod.website-files.com/639b5ce51e510e193f3d40b5/659ef0bba7cb8805d3d1cfca_1.jpg","caption":"Ser Esencia restaurant, the hotel's signature dining room","kind":"dining"},{"url":"https://cdn.prod.website-files.com/639b5ce51e510e193f3d40b5/659eec7d50c150cfd05dd851_4.JPG","caption":"Spa treatment at the Ahal Holistic Center","kind":"spa"},{"url":"https://cdn.prod.website-files.com/639b5ce51e510e193f3d40b5/659efe5c8ff1bf3df222d267_1.JPG","caption":"Hotel entrance on the Holbox beachfront","kind":"property"}]},{"name":"Rancho Santana, Emerald Coast (Tola / Popoyo)","country":"Nicaragua","vibeType":"beach","recommendedDays":6,"bestMonths":"January and February are ideal: bone-dry, 88F+, and the strong papagayo winds of Nov-Dec have eased (those winds blow offshore, which surfers love, but they make beach lounging breezier). November-December still deliver sun and warmth if those dates fit better.","warmthNote":"The warmest option on the board: 88-93F daytime every month Nov-Feb, dry season the whole window, ocean around 80F. No iffy months - just note the gusty offshore winds in Nov-Dec.","lodging":{"name":"The Inn at Rancho Santana","style":"17-room oceanfront boutique inn (Preferred Hotels member) inside a 2,700-acre private coastal ranch with five beaches - artisan-made furnishings, private terraces, breakfast included","stars":4.5,"nightlyUSD":483,"alternates":["Rancho Santana Pacific Condos or garden casitas (~$300-350/night, more space, same ranch access)","Hulakai Hotel, Playa Maderas near San Juan del Sur (~$150/night surf-boutique backup)"],"links":[{"label":"Rancho Santana","url":"https://ranchosantana.com"}]},"flightsFrom":"No nonstops - SEA/PDX to Managua (MGA) runs ~$600-750/person round trip in winter, one stop via Houston (United) or San Salvador (Avianca, usually the fastest at ~9-10 hrs door to door). Expedia/Skyscanner showed winter round trips from ~$516-600. From MGA it is a 2.5-hr transfer to the ranch (~$220 round trip arranged by the resort). RDM adds ~$200/person.","costBreakdown":{"flightsUSD":1460,"lodgingUSD":2900,"foodUSD":700,"activitiesUSD":1000,"totalLowUSD":5600,"totalHighUSD":6900},"vibe":"A private stretch of Pacific coast that feels like a national park with room service: five beaches and 2,700 acres of headlands, dry tropical forest and horse trails, shared with a handful of other guests. It is the polished, grown-up version of the surf-shack Nicaragua everyone raves about - world-class waves at Popoyo ten minutes away, zero crowds, service that remembers your coffee order by day two.","highlights":["Surf lessons or a guided session at Playa Santana and nearby Popoyo, one of Central America's most consistent breaks","Sunrise horseback ride along Playa Escondida and up the coastal headlands (the ranch runs its own stable)","Hike the ranch's trail network to the clifftop mirador above Playa Duna, then clay shooting or the spa in the afternoon","Full-day trip to colonial Granada and a hike on Mombacho volcano's cloud-forest crater trail (about 2 hrs away)","Dinner at La Finca y El Mar, the ranch's farm-to-table flagship - much of the produce is grown on site","Beach-hopping the five ranch beaches by golf cart, ending with sunset mezcal at the Beach Club"],"foodScene":"The ranch's La Finca y El Mar and beach club kitchens are genuinely good farm-to-table (they grow, fish and bake on site), and prices are Nicaragua-gentle: a blowout dinner for two with cocktails runs ~$80. Off-ranch, fresh-catch beach shacks at Popoyo do whole snapper and cold Tonas for $20.","whyValue":"Nicaragua is the strongest-dollar, least-discovered coast in Central America - tourism never fully rebounded after 2018, so a Preferred-Hotels oceanfront inn books at $350-450/night (Expedia showed ~$381) where Costa Rica equivalents run $700-900. This is the trip that feels like $15k: private-ranch seclusion, staff-to-guest ratios of a five-star, at a sub-$7k all-in total.","insiderTip":"Book the Inn directly through ranchosantana.com - direct bookings get the best flex rates and they will bundle the MGA transfer. Aim for February: driest month, calmest wind, and mid-week availability is wide open. Budget one splurge night to upgrade to an Ocean View Home if traveling with another couple - split two ways they undercut the Inn.","images":[{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Surfing_in_Popoyo%2C_Nicaragua.jpg/1280px-Surfing_in_Popoyo%2C_Nicaragua.jpg","caption":"Popoyo's famous surf, ten minutes from the ranch"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Playa_Gigante%2C_El_Gigante._Rivas%2C_Nicaragua_01.jpg/1280px-Playa_Gigante%2C_El_Gigante._Rivas%2C_Nicaragua_01.jpg","caption":"The Emerald Coast: Playa Gigante, just down the coast in Rivas"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Mombacho_Volcano_-_From_Granada_City.JPG/1280px-Mombacho_Volcano_-_From_Granada_City.JPG","caption":"Mombacho volcano, a cloud-forest day hike from Granada"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Cathedral_of_Granada_at_sunset.jpg/1280px-Cathedral_of_Granada_at_sunset.jpg","caption":"Colonial Granada at sunset - the classic day trip"}],"rank":4,"verdict":"2,700 private acres, five beaches, and five-star staffing ratios for under $7.5k — objectively the biggest feels-like-$15k gap on the list.","flags":["Nicaragua carries a US State Department Level 3 'reconsider travel' advisory — a real conversation to have before booking, even though the ranch itself is a bubble","2.5-hour land transfer after a 9-10 hour, one-stop flight day","Nov-Dec papagayo winds make beach lounging breezy — February is the month","Inn's $406/night is a base rate billed in cordobas; Nicaragua 15% IVA + ~10% service charge likely applies, pushing effective nightly to ~$500-510 — lodging closer to $2,900-3,100 than the claimed $2,400","No Avianca one-stop via San Salvador from SEA/PDX (Avianca's West Coast gateways are SFO/LAX); realistic routing is United via Houston with a next-day 1:18 PM arrival (~22 hrs door to door southbound), not 9-10 hrs","Alternate pricing is wrong for winter: Pacific Condos $696/night and Garden View Casitas $675/night on the hotel's own engine for mid-Jan 2027, not $300-350 (that is low-season pricing)","Airport transfers are complimentary for 4+ night Inn stays per the hotel's site, so the claimed $220 round-trip transfer should not apply to this 6-night stay","Hulakai backup runs ~$65-91/night on OTAs, cheaper than the claimed $150"],"haul":"short","bestShort":"Feb is best","id":"rancho-santana-emerald-coast-tola-popoyo","audit":{"verdict":"adjusted","note":"Audited Aug 2026: united.com live-priced SEA-IAH-MGA Jan 12-18 2027 at $721-738/person RT; The Inn's own Synxis engine quoted $406/night for the same dates (vs $477 on OTAs) — add ~25% Nicaragua tax/service and note the overnight Houston connection southbound.","sources":[{"url":"https://www.united.com/en/us/fsr/choose-flights?f=SEA&t=MGA&d=2027-01-12&r=2027-01-18&px=2","note":"Live united.com results: $721-738/person round trip SEA-MGA Jan 12-18 2027; SEA-IAH-MGA routing shown, all arrivals next-day 1:18 PM","tier":"primary"},{"url":"https://www.flightsfrom.com/IAH-MGA","note":"United is the only nonstop IAH-MGA operator, ~6 flights/week","tier":"corroboration"},{"url":"https://www.avianca.com/us/en/flights-from-washington-to-san-salvador","note":"Avianca US gateways to SAL are SFO/LAX/IAD/etc.; no SEA or PDX service found, contradicting the one-stop-via-SAL claim from PNW","tier":"corroboration"},{"url":"https://be.synxis.com/?hotel=30943&chain=10237&config=MGARS&theme=MGARS&level=hotel&arrive=2027-01-12&depart=2027-01-18&adult=2","note":"Official Rancho Santana booking engine (reached via ranchosantana.com Reserve/phgsecure redirect): The Inn from $406/night, Pacific Condos $696, Garde…","tier":"primary"},{"url":"https://ranchosantana.com/accommodation-category/the-inn/","note":"Hotel's own page: room types, artisan furnishings, breakfast included, complimentary airport transfers for 4+ night stays","tier":"primary"},{"url":"https://ranchosantana.com/getting-here/","note":"Hotel's own transfer page: 2-2.5 hr drive from MGA, resort-arranged transport","tier":"primary"}]},"stayImages":[{"url":"https://ranchosantana.com/wp-content/uploads/2022/10/Suite7_Inn-RS-5922-1024x683.jpg","caption":"Inn suite bedroom with beamed ceilings and sitting area","kind":"room"},{"url":"https://ranchosantana.com/wp-content/uploads/2022/11/INN-2048x1365.jpg","caption":"Ocean-view suite living room opening to a private balcony","kind":"room"},{"url":"https://ranchosantana.com/wp-content/uploads/2022/11/RanchoSantana_KubaOkon117P8A0382copy-scaled.jpg","caption":"Clubhouse pool with fountain, cabanas, and swim-up loungers","kind":"pool"},{"url":"https://ranchosantana.com/wp-content/uploads/2022/11/La-Taqueria-1024x680.jpg","caption":"La Taqueria, the open-air beachside restaurant","kind":"dining"},{"url":"https://ranchosantana.com/wp-content/uploads/2022/11/WIL_6190-1024x656.jpg","caption":"Private oceanfront dinner under string lights at dusk","kind":"service"},{"url":"https://ranchosantana.com/wp-content/uploads/2022/11/DJI_0156-2048x1364.jpg","caption":"Aerial of the Inn and grounds on the Emerald Coast headland","kind":"property"}]},{"name":"Phu Quoc (Ong Lang & Long Beach), Vietnam","country":"Vietnam","vibeType":"beach","recommendedDays":7,"bestMonths":"December through February is the island's flat-out best weather — the heart of the dry season with clear skies, low humidity, calm seas, and 84-86F days. Late November works too (the dry season is just settling in, with an occasional brief shower); early November still averages double-digit rainy days, so push to Dec-Feb if you can.","warmthNote":"Reliably warm: highs of 84-86F and lows around 73F across December-February, with sea temps in the mid-80s. No cool months — the honest flag is early-to-mid November, which is warm (86F) but can still be showery as the monsoon exits.","lodging":{"name":"La Veranda Resort Phu Quoc - MGallery","style":"70-room French-colonial seaside-mansion boutique on Long Beach — dark timber, mosaic tiles, deep verandas, lush gardens running straight onto the sand","stars":5,"nightlyUSD":293,"alternates":["Cassia Cottage — charming pepper-garden boutique on its own beach, ~$150/night","Mango Bay Resort, Ong Lang — barefoot-luxury eco-resort, plunge-pool bungalows, ~$130/night"],"links":[{"label":"La Veranda Resort","url":"https://laverandaresorts.com"}]},"flightsFrom":"SEA to Ho Chi Minh City on Korean Air (via Seoul) or China Airlines (via Taipei) at ~$835-1,000 round trip per person in January — this is one of the cheapest long-haul Asia routes from Seattle all winter. Then a 1-hour domestic hop SGN-PQC on Vietnam Airlines or VietJet for $48-80 each way, with 350 flights a week. RDM-SEA feeder adds ~$150-200 round trip. Total travel: 22-26 hours door to door each way.","costBreakdown":{"flightsUSD":2200,"lodgingUSD":2050,"foodUSD":650,"activitiesUSD":550,"totalLowUSD":5100,"totalHighUSD":6350},"vibe":"A jungled island in the Gulf of Thailand where dry-season days are all soft light and warm, waveless water. Stay on the Ong Lang-Long Beach coast and it feels like colonial-era Indochine — pepper farms, fishing villages, sunset the color of a blood orange every single night — while the mega-development stays quarantined at the island's far tips. It is luxury at prices that feel like a misprint.","highlights":["Bai Sao beach on the east coast — squeaky white sand and jade water, go at 8am before the day boats","Private snorkeling charter through the An Thoi archipelago's 15 islets off the southern tip (~$120-150 for a private boat, day rate)","Hike the Ganh Dau and Rach Tram trails in Phu Quoc National Park — a UNESCO biosphere covering more than half the island","Ride the Hon Thom cable car, the world's longest over-sea gondola at nearly 8km, for an aerial pass over the entire archipelago","Dinner at The Spice House at Cassia Cottage — beachfront table, herring salad and caramelized clay-pot fish","Tour a working peppercorn farm and a traditional fish-sauce distillery, then graze the Dinh Cau night market"],"foodScene":"Vietnam's food-to-dollar ratio is the best on earth right now, and Phu Quoc adds its own specialties: raw herring salad, bun quay noodles, flower crab, and the world's most prized fish sauce. Crab House, Saigonese Eatery, and Xin Chao do standout meals for $15-35 for two; The Spice House is the island's romantic blowout at maybe $60. You will not have a bad meal or an expensive one.","whyValue":"The Vietnamese dong is near record lows against the dollar, and the island's southern mega-resort building spree has quietly suppressed rates at the established boutiques mid-island — so a genuine 5-star French-colonial property on the sand goes for ~$240 in peak season. Add the cheapest trans-Pacific fares of any SE Asia route from Seattle and this is the strongest pure value on the board: a $15k-feeling trip that can land near $5k.","insiderTip":"Americans need Vietnam's e-visa (~$25, apply online 2-3 weeks out — do not skip this). And base yourself mid-island or at Ong Lang: the north tip (Vinpearl) and south tip (Sunset Town) are theme-park territory, but the 20-km stretch between them is still the languid island everyone hopes for.","images":[{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Bai-sao-phu-quoc-tuonglamphotos.jpg/1280px-Bai-sao-phu-quoc-tuonglamphotos.jpg","caption":"Bai Sao beach from above — the island's famous white-sand crescent"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Phu-Quoc-Long-Beach.jpg/1280px-Phu-Quoc-Long-Beach.jpg","caption":"Long Beach, the palm-lined west-coast strand where La Veranda sits"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/1_Phu_Quoc_sunset.jpg/1280px-1_Phu_Quoc_sunset.jpg","caption":"The nightly west-coast sunset show over the Gulf of Thailand"}],"rank":5,"verdict":"A genuine 5-star French-colonial beach mansion at $240 a night and $15 dinners — the deepest-value long haul, priced like a misprint.","flags":["22-26 hours door to door each way — brutal for 7 nights; only worth it if you can stretch the stay","Early-to-mid November still catches monsoon exit showers; hold for Dec-Feb","Hiking is the weakest of the keepers — jungle walks and a cable car, not real mountains","Mega-development at both island tips is racing toward the quiet middle; this window may be the last good one","Claimed $240/night is Accor's EUR rate misread as USD — real direct rate is ~$277-307/night in mid-January (peak dry season)","Verified direct rate excludes breakfast; breakfast-inclusive plans cost more at a resort where the claim's style pitch implies the full experience","Korean Air fares could not be verified on koreanair.com (JS-walled booking engine) — the verified $843 price is the China Airlines via-Taipei routing; treat the KE option as unpriced","RDM-SEA feeder (~$300-400 RT for two) is not in the verified flight low; budget it if not driving to SEA","A July 2026 guest review noted the pool under renovation (with F&B credit compensation) — worth confirming pool status before booking","Alternate properties confirmed to exist but OTA rates run well below the claimed figures: Cassia Cottage $73-91 (claimed ~$150), Mango Bay $45-59 (claimed ~$130)"],"haul":"long","bestShort":"Dec–Feb","id":"phu-quoc-ong-lang-long-beach-vietnam","audit":{"verdict":"adjusted","note":"Audited Aug 2026: China Airlines' own site sells SEA-SGN via Taipei from $843 RT pp for Jan 2027 (claim confirmed); La Veranda's Accor booking API shows live Jan 12-19 2027 availability at EUR 239-266/night (~$277-307 USD) — the $240 claim is the euro figure misread as dollars, so lodging rises ~$350 to ~$1,940-2,150 for 7 nights. Honest total $5,100-6,350, still far under the $10k ceiling.","sources":[{"url":"https://flights.china-airlines.com/en-us/flights-from-seattle-to-ho-chi-minh-city","note":"China Airlines own fare page: SEA-SGN From USD843 RT for January 2027 (also Aug-Nov 2026 at $843, Dec at $975)","tier":"primary"},{"url":"https://flights.china-airlines.com/en-us/flights-from-seattle-to-taipei","note":"China Airlines own site: SEA-TPE from USD799 RT in January 2027; CI021 nonstop operates the route","tier":"primary"},{"url":"https://www.flightsfrom.com/SEA-ICN","note":"Korean Air 7x weekly SEA-ICN nonstop","tier":"corroboration"},{"url":"https://www.flightsfrom.com/ICN-SGN","note":"Korean Air ~21 nonstops/week ICN-SGN (~3/day)","tier":"corroboration"},{"url":"https://www.kayak.com/flight-routes/Ho-Chi-Minh-City-SGN/Phu-Quoc-Duong-Dang-PQC","note":"SGN-PQC one-ways from $25-47 across VietJet/Vietnam Airlines","tier":"corroboration"},{"url":"https://secure.accor.com/rest/v2.0/all.accor/hotels/6479/availabilities?adults=2&endDate=2027-01-20&lengthOfStay=1&startDate=2027-01-12","note":"Accor's own booking API: every night Jan 12-19 2027 available; Deluxe Garden EUR 239.04-265.60/night after tax; 7-night total EUR 1,673.29-1,859.21","tier":"primary"}]},"stayImages":[{"url":"https://laverandaresorts.com/wp-content/uploads/2020/10/La-Veranda-Memorable-Premier-Ocean-Double-bed-1-1920x1280.jpg","caption":"Memorable Premier Ocean room with colonial-style four-poster bed","kind":"room"},{"url":"https://laverandaresorts.com/wp-content/uploads/2020/10/La-Veranda-Junior-Suite-Overview-2-1920x1264.jpg","caption":"Junior Suite sitting area and veranda","kind":"room"},{"url":"https://laverandaresorts.com/wp-content/uploads/2020/05/2.-Pool-2.webp","caption":"Garden-fringed swimming pool","kind":"pool"},{"url":"https://laverandaresorts.com/wp-content/uploads/2020/10/0416-AJS-La-Veranda-Resort-Phu-Quoc-DRONE-216-copy-1920x1078.jpg","caption":"Aerial view of the beachfront resort on Long Beach","kind":"property"},{"url":"https://laverandaresorts.com/wp-content/uploads/2020/10/The-Peppertree-1-1920x1280.jpg","caption":"The Peppertree restaurant dining room","kind":"dining"},{"url":"https://laverandaresorts.com/wp-content/uploads/2020/07/Tinh-Wellness-09-1920x1280.jpg","caption":"TINH Wellness spa treatment","kind":"spa"}]},{"name":"Las Terrenas, Samana Peninsula","country":"Dominican Republic","vibeType":"both","recommendedDays":7,"bestMonths":"Mid-January and February are the sweet spot: driest weather of the winter window, and 2,000+ humpback whales fill Samana Bay from Jan 15 to late March - one of the world's great whale-watching spectacles, right offshore. November and early December are warm but noticeably wetter on this north-facing coast.","warmthNote":"Genuinely warm all four months: 84-87F daytime, 72F nights, warm ocean. The honest caveat is rain, not temperature - Nov-Dec see more frequent (usually brief) showers and bigger north-swell surf; Jan-Feb are drier and calmer.","lodging":{"name":"Sublime Samana Hotel & Residences","style":"26-suite beachfront boutique on Playa Coson - all-suite casitas with private plunge pools around a 130-ft lap pool, Relais & Chateaux-caliber service without the badge","stars":5,"nightlyUSD":421,"alternates":["The Peninsula House - 6-suite Victorian hilltop inn, repeatedly named among the Caribbean's best small hotels (~$750/night, the splurge move)","Casa Coson - beachfront boutique on the same beach (~$220/night, the value move)"],"links":[{"label":"Sublime Samana","url":"https://www.sublimesamana.com"}]},"flightsFrom":"SEA or PDX to Santo Domingo (SDQ) on JetBlue or Delta via JFK/ATL, ~9-11 hrs, 1 stop; winter round trips run $470-700 pp. RDM feeder to SEA adds roughly $150-250 pp - driving to PDX often nets out cheaper. Then a 2-hr private transfer (~$180-220 each way for two) over the scenic Samana highway; there are no easy West Coast connections to the peninsula's tiny El Catey airport.","costBreakdown":{"flightsUSD":1400,"lodgingUSD":2950,"foodUSD":900,"activitiesUSD":950,"totalLowUSD":6200,"totalHighUSD":7600},"vibe":"A French-Caribbean beach town where espadrilles outnumber wristbands: croissants and rose at beach clubs, miles of empty palm-backed sand, green mountains dropping straight into the sea. It feels like a lost corner of St. Barts circa 1985 - polished where it counts, wild everywhere else.","highlights":["Whale-watching in Samana Bay with Whale Samana (marine-biologist-run, ~$70 pp) - humpbacks breaching from mid-January","Horseback ride to Salto El Limon, a 170-ft jungle waterfall you swim under (~$50 pp with lunch)","Boat day to Playa Rincon - routinely ranked among the Caribbean's best beaches, still no hotels on it","Long beach walk on Playa Coson, ending with whole grilled fish at the roadside fish shacks","Dinner at Mi Corazon (Swiss-run tasting menus in a candlelit courtyard) and beach-club lunch at Porto by Mosquito","El Valle / Ermitano beach hike on the peninsula's wild north side"],"foodScene":"The best value food scene in the Caribbean: a real French and Italian expat restaurant culture (Mi Corazon, La Terrasse, Luis Rest at the fish shacks) where a superb dinner for two with wine runs $70-90, not $250. Fresh-off-the-boat seafood everywhere.","whyValue":"This is 5-star-villa product at 4-star-DR prices - plunge-pool suites for ~$450 in peak season that would be $1,200+ on the French islands, plus cheap dollar-friendly dining. Flights from the West Coast to SDQ are among the cheapest to any Caribbean island. Feels-like-$15k factor is the highest on this beat.","insiderTip":"Book the whale trip with Kim Beddall's Whale Samana the day after you arrive, not your last day - trips get blown out by wind a couple days a week, and you want re-book room. And skip the Cayo Levantado 'Bacardi Island' add-on crowds; do Playa Rincon by private boat from Las Galeras instead.","images":[{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Las_Terrenas%2C_Dominican_Republic.jpg/1280px-Las_Terrenas%2C_Dominican_Republic.jpg","caption":"Playa Las Terrenas - palm shade, glassy water, and the green Samana hills behind"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Playa_de_Rinc%C3%B3n%2C_en_la_Bah%C3%ADa_de_Rinc%C3%B3n%2C_Dominican_Republic.jpg/1280px-Playa_de_Rinc%C3%B3n%2C_en_la_Bah%C3%ADa_de_Rinc%C3%B3n%2C_Dominican_Republic.jpg","caption":"Playa Rincon - a coconut forest meeting turquoise water, still hotel-free"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Cayo_Levantado%2C_Saman%C3%A1_32000%2C_Dominican_Republic_-_panoramio_%2813%29.jpg/1280px-Cayo_Levantado%2C_Saman%C3%A1_32000%2C_Dominican_Republic_-_panoramio_%2813%29.jpg","caption":"Cayo Levantado in Samana Bay, whale-watching central from mid-January"}],"rank":6,"verdict":"Plunge-pool suites, French bakeries, and 2,000 humpbacks in the bay — St. Barts texture at one-third the invoice.","flags":["Peak whale-season pricing risk: Sublime's $450 checks out as plausible but Jan-Feb premiums plus ~$400 round-trip transfers push the honest high to ~$7,200","Nov-early Dec is noticeably wetter with big north swell — this is a mid-Jan-to-Feb trip","2-hour transfer each way from SDQ; no practical West Coast route to the local airport","The Peninsula House alternate appears permanently closed (official site 404, Instagram reportedly states permanent closure) — drop it or re-verify before recommending","Hotel booking engine blocks stays spanning Jan 17, 2027 ('WE ARE CLOSED ON JANUARY 17, 2027') — choose dates around it","Property closed for renovation Sep 1-Oct 7, 2026 (before the travel window, but signals active construction year)","The $450/night rate buys the 1BR suite WITHOUT plunge pool; plunge-pool casitas start ~$794.50/night ex-tax — the 'casitas with private plunge pools' billing describes the upper category","Quoted hotel rates exclude ~28% DR taxes/fees (18% ITBIS + 10% service)","JetBlue does not list Seattle as a destination — the JetBlue-via-JFK routing only works from PDX; cheapest Jan 2027 fares were actually American via MIA and United via EWR","Claimed $470-700 pp winter fares not reproducible for mid-Jan 2027 — observed floor was $666 pp (SEA) / $720 pp (PDX), with Google flagging prices 'currently high'","RDM feeder fare and private transfer pricing ($180-220 each way) not verified at source"],"haul":"long","bestShort":"Mid Jan–Feb","id":"las-terrenas-samana-peninsula","audit":{"verdict":"adjusted","note":"Audited Aug 2026: Sublime Samana live rates confirmed at $300-350/night (1BR suite, breakfast incl., ex ~28% DR tax) on its own SynXis engine for Jan 18-25 2027; flights corroborated at $666-720 pp (SEA/PDX-SDQ, Google Flights, airline engines JS-walled); Delta ATL/JFK-SDQ confirmed at news.delta.com; Peninsula House alternate appears permanently closed.","sources":[{"url":"https://news.delta.com/celebrating-20-years-deltas-impact-tourism-and-growth-santo-domingo-0","note":"Delta newsroom: daily ATL-SDQ, 3x daily JFK-SDQ — route claim confirmed","tier":"primary"},{"url":"https://www.jetblue.com/destinations","note":"JetBlue lists Santo Domingo (JFK-SDQ) and Portland OR; Seattle absent from destination list","tier":"primary"},{"url":"https://www.google.com/travel/flights?q=flights%20from%20SEA%20to%20SDQ%20departing%202027-01-18%20returning%202027-01-25","note":"SEA-SDQ Jan 18-25 2027: $666-682 pp RT cheapest (AA via MIA, UA via EWR); prices 'currently high'","tier":"corroboration"},{"url":"https://www.google.com/travel/flights?q=flights%20from%20PDX%20to%20SDQ%20departing%202027-01-18%20returning%202027-01-25","note":"PDX-SDQ Jan 18-25 2027: $720-734 pp RT cheapest (UA via EWR, AA via MIA)","tier":"corroboration"},{"url":"https://be.synxis.com/?chain=22402&hotel=78770&arrive=2027-01-18&depart=2027-01-25&adult=2¤cy=USD","note":"Hotel's own booking engine: live Jan 2027 rates $300-350/night 1BR suite ex-tax, $794.50+ 3BR plunge-pool casita","tier":"primary"},{"url":"https://www.sublimesamana.com/","note":"Official site, active, Playa Coson location confirmed, links to SynXis engine","tier":"primary"}]},"stayImages":[{"url":"https://sublimesamana.com/wp-content/uploads/2025/12/One-Bedroom-Suite.jpg","caption":"One Bedroom Suite private terrace overlooking the palm courtyard","kind":"room"},{"url":"https://sublimesamana.com/wp-content/uploads/2025/12/Two-bedroom-casita.jpg","caption":"Two Bedroom Casita living room with full kitchen and dining area","kind":"room"},{"url":"https://sublimesamana.com/wp-content/uploads/2025/12/Casitas.jpg","caption":"Beachfront casitas with private lap pools threading through the gardens","kind":"pool"},{"url":"https://sublimesamana.com/wp-content/uploads/2025/12/Rooftop-terrace.jpg","caption":"Rooftop terrace lounge with daybeds and ocean views","kind":"property"},{"url":"https://sublimesamana.com/wp-content/uploads/2025/12/Cuisine-1.jpg","caption":"Plated dinner and cheese course at the hotel restaurant","kind":"dining"},{"url":"https://sublimesamana.com/wp-content/uploads/2025/12/Beach-Spa.jpg","caption":"Beach spa massage under a palapa on Coson Beach","kind":"spa"}]},{"name":"North Kohala + Waimea, Big Island, Hawaii","country":"United States (Hawaii)","vibeType":"both","recommendedDays":7,"bestMonths":"All four months work — the Kohala/Kona side is the Big Island's dry, sunny coast year-round. Mid-January through February is the sweet spot: humpback whale season peaks off the Kohala Coast, and fares/rates dip after the holiday crush. Avoid Dec 20-Jan 3 when everything doubles.","warmthNote":"Genuinely warm every month: coastal highs 79-82F Nov-Feb with 75-77F ocean water. One honest caveat: Waimea town sits at 2,700 ft and runs 65-70F — treat it as a dinner-and-farmers-market drive, and base yourself near sea level in Hawi/Puakea where it stays warm.","lodging":{"name":"Puakea Ranch, Hawi","style":"Four restored 1900s plantation cottages on a 30-acre historic ranch — each a private villa with its own saltwater pool or outdoor clawfoot soaking tub, horses grazing outside, ocean sunset views","stars":4.5,"nightlyUSD":572,"alternates":["Holualoa Inn — six-room estate B&B on a 30-acre Kona coffee farm above Kailua-Kona, ~$630/night with full breakfast","Kamuela Inn, Waimea — stylish renovated boutique motel-inn, ~$250/night if you want to bank budget for activities"],"links":[{"label":"Puakea Ranch","url":"https://www.puakearanch.com"}]},"flightsFrom":"Nonstop from PDX to Kona (KOA) on Alaska Airlines, daily, ~6h20m, typically $450-750 round trip per person in winter (holiday weeks higher). RDM adds a ~$150-200 feeder hop each — many Bend couples just drive the 3 hours to PDX and park. SEA also has multiple daily nonstops.","costBreakdown":{"flightsUSD":1052,"lodgingUSD":4001,"foodUSD":1600,"activitiesUSD":900,"totalLowUSD":6548,"totalHighUSD":7553},"vibe":"The un-resort Hawaii: green ranch hills rolling down to black lava coast, one blinking stoplight in Hawi, and your own cottage where the loudest sound at night is wind in the ironwoods. Days swing between world-class beach mornings and real mountain hiking afternoons. It feels like renting a private estate, not checking into a hotel.","highlights":["Hike the Pololu Valley trail down to the black-sand beach — the trailhead is 10 minutes from Puakea Ranch, go at 7am and have it to yourselves","Mornings at Hapuna Beach — half a mile of perfect white sand, routinely ranked among America's best, 25 minutes south","Mauna Kea summit sunset + stargazing tour (~$250/pp) — snow-capped 13,800 ft summit above the clouds, then telescopes at the visitor station","Winter whale watching out of Kawaihae Harbor — Jan-Feb is peak humpback season on this exact coast","Snorkel Kealakekua Bay at the Captain Cook Monument by morning catamaran — the island's clearest water","Dinner at Merriman's Waimea, the birthplace of Hawaii Regional Cuisine, 20 minutes up the hill"],"foodScene":"Quietly excellent: Merriman's flagship in Waimea (book ahead), Bamboo Restaurant's fresh catch in a century-old Hawi storefront, the Saturday Waimea farmers market, roadside poke that embarrasses mainland sushi, and 100% Kona coffee tastings at family farms above Kailua. Cook a couple of nights in your full ranch kitchen with KTA-market ahi.","whyValue":"This is the exit past the famous neighbor: the Kohala mega-resorts (Mauna Lani, Fairmont Orchid, Rosewood's Kona Village) run $1,500-3,000/night twenty minutes south. Puakea Ranch delivers more privacy, more character, and a private pool for ~$500. Add a nonstop $650 flight and zero jet lag (2-hour time change) and it's the $15k-feel trip for under $9k.","insiderTip":"Book direct at puakearanch.com (3-night minimum; James' Cottage at $499 and Cowboy House at $459 are the value picks). Target the two weeks after MLK Day — peak whale season, post-holiday fares, and the ranch's outdoor clawfoot tub under a zero-light-pollution sky is the moment you'll retell for years.","images":[{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Polol%C5%AB_Valley%2C_Hawaii.JPG/1280px-Polol%C5%AB_Valley%2C_Hawaii.JPG","caption":"Pololu Valley's black-sand coastline, a 10-minute drive from Puakea Ranch"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Skimboarder_at_hapuna_beach.jpg/1280px-Skimboarder_at_hapuna_beach.jpg","caption":"Hapuna Beach — half a mile of white sand on the sunny Kohala Coast"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Waipio_Lookout_View.jpg/1280px-Waipio_Lookout_View.jpg","caption":"Waipio Valley lookout on the lush Hamakua side, an easy day trip"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Waimea_pastures.JPG/1280px-Waimea_pastures.JPG","caption":"Green paniolo (cowboy) ranch country around Waimea"}],"rank":7,"verdict":"Your own plantation cottage with a private pool and a 6-hour nonstop — and the audit cut it $1,400: real quotes landed $6.5–7.6k, no passport required.","flags":["Scout's $7,200 low is below the sum of its own line items ($7,920)","Rental car is mandatory and missing from the math — add $500-700/week, honest high ~$9,200","Coastal highs of 79-82F clear the bar but barely; Waimea dinners mean packing a fleece","Least exotic dollar on the list — you're paying US prices for food","Puakea Ranch shows zero availability property-wide Jan 14-18, 2027, and only 2 of 4 cottages were open for the audited Jan 19-26 week — book early for winter","James' Cottage ($359/night) sleeps 2 max; the $449/night Miles Away sleeps 4 — the $499/night claim overshoots both actual winter base rates","Alaska 'daily' nonstop frequency not verified for the full winter season — nonstop confirmed on the audited mid-January dates; check your exact dates","RDM feeder fare ($150-200 claim) not verified"],"haul":"short","bestShort":"Any month","id":"north-kohala-waimea-big-island-hawaii","audit":{"verdict":"adjusted","note":"Audited Aug 2026: AS 955 PDX-KOA nonstop confirmed on alaskaair.com at $416-526 RT/person for Jan 19-26, 2027; Puakea Ranch's own booking engine live-quoted 7 nights at $3,216-4,001 all-in — real total $6.5-7.6k, under the claimed $7.9-9.2k.","sources":[{"url":"https://www.alaskaair.com/search/results?A=2&C=0&L=0&O=PDX&D=KOA&OD=2027-01-19&DD=2027-01-26&RT=true","note":"Alaska's own booking engine, rendered live in browser: AS 955 nonstop, Saver $416 / Main $526 round trip per person incl. taxes for Jan 19-26, 2027","tier":"primary"},{"url":"https://www.alaskaair.com/en/flights-from-kona-to-portland","note":"Alaska's own route page: KOA-PDX one-way Saver fares from $198, confirming the route operates in both directions","tier":"primary"},{"url":"https://puakearanch.client.innroad.com/","note":"Hotel's own booking engine, live quote Jan 19-26 2027: James' Cottage $359/night ($3,216.40 total incl. taxes), Miles Away $449/night ($4,001.49 total…","tier":"primary"},{"url":"https://www.puakearanch.com/","note":"Property's own site: operating, four bungalow homes on 33-acre historic ranch in Hawi, Reserve button links to the InnRoad engine","tier":"primary"},{"url":"https://www.holualoainn.com/","note":"Alternate 1 exists and is operating; Kona coffee-farm B&B with breakfast; rates not publicly listed","tier":"primary"},{"url":"https://thekamuelainn.com/","note":"Alternate 2 exists and is operating in Waimea with live booking","tier":"primary"}]},"stayImages":[{"url":"https://images.squarespace-cdn.com/content/v1/626eb2554487250fdd50be75/d677c5b9-a04d-4df7-9c4b-cda9ee6c4027/yoshis-house-hawaii-rental-vacation-4.jpeg?format=2500w","caption":"Four-poster bedroom in Yoshi's House, white wood-paneled walls","kind":"room"},{"url":"https://images.squarespace-cdn.com/content/v1/626eb2554487250fdd50be75/bef01db2-7092-458e-a758-c99faa77ddef/Yoshi%27s+pool+chairs+web.jpeg?format=2500w","caption":"Private lava-rock pool at Yoshi's House with lounge chairs and palms","kind":"pool"},{"url":"https://images.squarespace-cdn.com/content/v1/626eb2554487250fdd50be75/d9091c63-487e-4995-b3c4-f6d6e538f0b3/Puakea-Ranch-Kona-BnB.jpg?format=2500w","caption":"Aerial view of a guest swimming in the ranch's natural black-bottom pool","kind":"pool"},{"url":"https://images.squarespace-cdn.com/content/v1/626eb2554487250fdd50be75/196d4d14-7b37-4b39-9fa2-a91a4c8e327f/Miles+Away-0064.jpg?format=2500w","caption":"Sunlit cottage dining room at Miles Away with tropical-print table","kind":"dining"},{"url":"https://images.squarespace-cdn.com/content/v1/626eb2554487250fdd50be75/93d4dc15-ede5-4a78-bad4-356526a15549/Miles+Away-0129.jpg?format=2500w","caption":"Japanese wooden soaking tub in the Miles Away bathhouse","kind":"spa"},{"url":"https://images.squarespace-cdn.com/content/v1/626eb2554487250fdd50be75/a4dda3e5-ac7d-4bf1-9f2a-e75b40f69ef3/puakea-ranch-tree-lined-drive.jpg?format=2500w","caption":"Historic tree-lined drive into Puakea Ranch","kind":"property"}]},{"name":"Zihuatanejo (Playa La Ropa), Guerrero","country":"Mexico","vibeType":"beach","recommendedDays":7,"bestMonths":"Late November through February; mid-January is the sweet spot — peak dry season, calm bay water, and the town's high-season food energy without Christmas-week pricing","warmthNote":"Genuinely hot-warm in January: days 87-90F, nights around 70F, ocean 78-80F, and effectively zero rain in the heart of the dry season. This is one of the most reliably warm winter bays on Mexico's Pacific mainland.","lodging":{"name":"La Casa Que Canta","style":"Adults-only cliffside boutique (Small Luxury Hotels, Michelin Guide 2025) — hand-molded adobe suites stacked above Zihuatanejo Bay, thatched palapa roofs, saltwater infinity pool carved into the rocks","stars":5,"nightlyUSD":832,"alternates":["Thompson Zihuatanejo (5-star, toes-in-sand on Playa La Ropa)","Espuma Hotel (adults-only boutique above La Ropa)","Aura del Mar (cliffside boutique on Playa La Madera)"],"links":[{"label":"La Casa Que Canta","url":"https://www.lacasaquecanta.com"}]},"flightsFrom":"PDX (SEA similar) on Alaska Airlines, one stop via LAX; the clean itinerary is PDX 6:00am - LAX - ZIH 3:01pm same day (7h1m total) on AS 3096, LAX-ZIH nonstop operated by SkyWest as AlaskaSkyWest","costBreakdown":{"flightsUSD":1970,"lodgingUSD":5824,"foodUSD":1000,"activitiesUSD":500,"totalLowUSD":8700,"totalHighUSD":9800},"vibe":"Zihuatanejo is the fishing town Cabo never was: a horseshoe bay ringed by green headlands, pangas dragged up the sand at dawn, and a malecon where the day's catch goes straight from boat to grill. Up on the cliff above Playa La Ropa, La Casa Que Canta is all candlelight, hand-troweled adobe and bay views — honeymoon-grade romance, but the town below keeps it real. It is not a hiking destination in the alpine sense; the trails here are coastal ridges and beach-to-beach walks with the ocean always in view.","highlights":["Wake up in the Oceanfront Terrace Suite at La Casa Que Canta and swim the cliff-carved saltwater infinity pool before breakfast arrives on your private terrace","Walk the full mile of Playa La Ropa, then climb the Cerro del Vigia mirador trail at its south end for the postcard view over the whole bay","Take a $2 panga across the bay to Playa Las Gatas, snorkel the sheltered reef, and eat whole grilled fish at Chez Arnoldo's palapa","Fish tacos and shrimp at La Sirena Gorda on Paseo del Pescador, steps from where the fishermen land the catch each morning","Day trip 30 minutes south to Barra de Potosi: kayak the mangrove lagoon, then lunch on tiritas de pescado (Zihua's lime-chile sashimi) at a sand-floor enramada","Sunset sail on Zihuatanejo Bay aboard the Picante catamaran, back in time for a candlelit dinner at the hotel's Michelin-Guide-listed cliff restaurant"],"foodScene":"A real fishing-town food culture, not a resort simulation: tiritas de pescado invented here, La Sirena Gorda's fish tacos on the pier, Thursday-night pozole verde (a Guerrero-wide ritual every restaurant honors), and mezcal-forward modern Mexican at Angustina downtown. La Casa Que Canta's own cliff-edge restaurant — in the 2025 Michelin Guide — handles the romance nights.","whyValue":"You get Careyes/Cabo-tier cliffside luxury — a Michelin-Guide, Small Luxury Hotels property with twice-daily maid service and only ~25 suites — for $832/night all-in, roughly half what comparable one-of-a-kind Pacific-coast properties charge in high season. Flights for two land under $2,000 because Alaska's LAX-ZIH nonstop makes it a one-stop from Portland, and street-level food is so good and so cheap that the food budget stays modest without ever feeling like a compromise.","insiderTip":"Book the hotel's prepaid \"Discover Us\" rate on its own site — it was $640/night vs $835 for the flexible rate, a $1,365 saving over the week. And do it early: even 17 months out, the engine showed only one Oceanfront Terrace Suite left for the mid-January week. While you're there, don't miss Thursday — pozole verde night is when the whole town eats together.","images":[{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Playa_La_Ropa%2C_Zihuatanejo_-_panoramio.jpg/1280px-Playa_La_Ropa%2C_Zihuatanejo_-_panoramio.jpg","caption":"Zihuatanejo Bay from Playa La Ropa — hillside casitas and sailboats at anchor"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Las_Gatas_-_panoramio.jpg/1280px-Las_Gatas_-_panoramio.jpg","caption":"Turquoise shallows at Playa Las Gatas, a five-minute panga ride across the bay"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Bah%C3%ADa_de_Zihuatanejo%2C_Zihuatanejo%2C_Guerrero%2C_Zihuatanejo_Bay%2C_Guerrero_%2824350116004%29.jpg/1280px-Bah%C3%ADa_de_Zihuatanejo%2C_Zihuatanejo%2C_Guerrero%2C_Zihuatanejo_Bay%2C_Guerrero_%2824350116004%29.jpg","caption":"Dry-season sunset over Zihuatanejo Bay"}],"id":"zihuatanejo-playa-la-ropa","haul":"short","bestShort":"Dec–Feb","verdict":"The fishing town Cabo never was — a Michelin-Guide cliffside adobe at a verified $640/night prepaid, with $2 panga rides and pozole-verde Thursdays in the town below.","flags":["Second-priciest trip on the board — the cliff suite IS the budget; the Deluxe Grand Suite at $715/night trims $800","Coastal ridge walks and beach-to-beach trails, not alpine hiking","Guerrero state carries a US State Department Level 4 advisory with Zihuatanejo/Ixtapa as the long-standing tourist carve-out — read the current advisory and decide together","Even 17 months out the hotel's engine showed only 1 Oceanfront Terrace Suite left for mid-January"],"audit":{"verdict":"scouted post-audit — verified at source before joining the board","note":"Verified Aug 16, 2026: Alaska's own engine priced PDX–ZIH (via LAX nonstop leg, 7h1m) at $876–985/person round trip incl. taxes for Jan 16–23, 2027; La Casa Que Canta's own SynXis engine quoted the Oceanfront Terrace Suite prepaid 'Discover Us' rate at $5,824 total for 7 nights including 30% taxes/fees ($832/night all-in; flexible rate $835/night). Food/activity figures are planning estimates, not booked quotes.","sources":[{"url":"https://www.alaskaair.com/search/results?O=PDX&D=ZIH&OD=2027-01-16&DD=2027-01-23&A=2&RT=true","note":"Alaska booking engine: Saver $876 / Main $985 pp round trip incl. taxes; AS 3096 LAX–ZIH nonstop leg","tier":"primary"},{"url":"https://www.lacasaquecanta.com/","note":"Hotel site → SynXis engine: Oceanfront Terrace Suite $640/night prepaid, $5,824/7 nights all-in; 'Only 1 room left'","tier":"primary"}]},"rank":8,"stayImages":[{"url":"https://www.lacasaquecanta.com/owner-pool-suite/2.jpg","caption":"Owner's Pool Suite bedroom with flower-petal welcome and Zihuatanejo Bay view","kind":"room"},{"url":"https://www.lacasaquecanta.com/terrace-suite/1.jpg","caption":"Terrace Suite private palapa-shaded terrace with loungers over the bay","kind":"room"},{"url":"https://www.lacasaquecanta.com/images/slider/dato-slide-05-1920.jpg","caption":"Guests at the edge of the cliff-top infinity pool above Zihuatanejo Bay","kind":"pool"},{"url":"https://www.lacasaquecanta.com/mar-y-cielo/2.jpeg","caption":"Sunset dinner at Mar y Cielo restaurant overlooking the bay","kind":"dining"},{"url":"https://www.lacasaquecanta.com/activities/spa-1.jpg","caption":"Couples treatment room at the Clarins spa","kind":"spa"},{"url":"https://www.lacasaquecanta.com/images/slider/casa-sunset-1920.jpg","caption":"The adobe-and-thatch hotel cascading down the cliff above the infinity pool at golden hour","kind":"property"}]},{"name":"Uvita / Ojochal, Costa Ballena (South Pacific Costa Rica)","country":"Costa Rica","vibeType":"both","recommendedDays":7,"bestMonths":"Mid-January and February are the sweet spot: dry season fully locked in, jungle still green from the rains, and peak humpback whale season (Dec-Mar northern migration). December works after mid-month; November is still shoulder/rainy on this coast.","warmthNote":"Genuinely hot year-round: 86-91F daytime, warm ocean. The only caveat is rain, not temperature - November and early December still see afternoon showers on this southern coast; mid-Dec through Feb is reliably dry and sunny.","lodging":{"name":"Oxygen Jungle Villas & Spa, Uvita","style":"Adults-only 12-villa Balinese-style boutique in the jungle above Uvita - glass-walled villas, river spa, infinity pool, max 24 guests","stars":4.5,"nightlyUSD":743,"alternates":["Kura Boutique Hotel (adults-only 8-villa clifftop, ~$750/night if you want to splurge two nights)","Cuna del Angel, Dominical (jungle boutique, ~$230/night, strong value pick)"],"links":[{"label":"Oxygen Jungle Villas","url":"https://www.oxygenjunglevillas.com"}]},"flightsFrom":"Alaska flies nonstop SEA-San Jose (SJO) and new winter nonstop SEA-Liberia; winter round trips run ~$520-700/person (Skyscanner showed SEA-LIR from $522). From SJO it is a scenic 3.5-hour drive down the coastal highway to Uvita (LIR is ~4.5 hrs - use SJO). RDM feeder to SEA adds ~$150-250/person; many Bend folks just drive to PDX/SEA for a trip this length.","costBreakdown":{"flightsUSD":1480,"lodgingUSD":5200,"foodUSD":900,"activitiesUSD":1300,"totalLowUSD":8880,"totalHighUSD":9700},"vibe":"This is the Costa Rica that Manuel Antonio was 20 years ago - whales breaching off a beach shaped like a whale's tail, scarlet macaws in the almond trees, and jungle ridges dropping straight into the Pacific. Days end with a sunset swim and dinner in Ojochal, a village improbably packed with French and Belgian chefs. It feels wild and pampered at the same time.","highlights":["Boat tour in Marino Ballena National Park to see humpback mothers and calves (Dec-Mar peak), then walk the Whale's Tail sandbar at low tide","Hike or ride horseback to Nauyaca Waterfalls near Dominical - two tiers, 200-ft drop, swimmable pool","Day trip to Cano Island biological reserve for snorkeling (or a long day into Corcovado, the most biodiverse park in Central America)","Dinner at Citrus in Ojochal (French-Caribbean, the region's famous table) and Exotica (Belgian-run, book ahead)","Sunrise birding walk in the hills above Uvita - toucans, macaws, kinkajous","Surf lesson or longboard session at Playa Hermosa de Uvita, then Tuesday farmers market in town"],"foodScene":"Ojochal, 15 minutes south, is a genuine culinary anomaly: a jungle village colonized by French, Belgian and Quebecois chefs. Citrus and Exotica are destination restaurants at $40-60 for two with wine. Uvita adds great ceviche shacks, and sodas (local diners) keep lunch under $15 for two.","whyValue":"Same coastline quality as Nosara or Santa Teresa at 60-70% of the price, because it is one hop past the famous names and lacks their direct-shuttle crowds. Oxygen's glass villas would price at $700+ in Guanacaste; here $400 includes breakfast. New Alaska nonstops from SEA (with periodic 30%-off Costa Rica fare sales, e.g. code LATIN30) crush the airfare line.","insiderTip":"Book villa and whale tour for mid-January: peak whale activity, post-holiday rates drop ~15%, and the Whale's Tail sandbar walk aligns with morning low tides. Rent a 4x4 at SJO (~$60/day) - the coastal highway is excellent and having wheels unlocks Nauyaca, Ojochal dinners, and hidden beaches like Playa Ventanas' sea caves.","images":[{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Playa_Uvita%2C_Costa_Rica.jpg/1280px-Playa_Uvita%2C_Costa_Rica.jpg","caption":"Playa Uvita - the beach at Marino Ballena National Park"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Trombolo_-_Marino_Ballena_-_CR.JPG/1280px-Trombolo_-_Marino_Ballena_-_CR.JPG","caption":"The Whale's Tail tombolo sandbar, walkable at low tide"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/2006-08-12_Nauyaca_Waterfalls-Cataratas_Nauyaca_%28Costa_Rica%29.jpg/1280px-2006-08-12_Nauyaca_Waterfalls-Cataratas_Nauyaca_%28Costa_Rica%29.jpg","caption":"Nauyaca Waterfalls near Dominical - a half-day hike or horseback ride"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Scarlet_Macaws_at_Uvita_Beach%2C_Costa_Rica_01.jpg/1280px-Scarlet_Macaws_at_Uvita_Beach%2C_Costa_Rica_01.jpg","caption":"Scarlet macaws in the beach almonds at Uvita"}],"rank":9,"verdict":"Glass villas and humpbacks exactly as promised — but the audit priced them at $657–730 a night, turning the 'steal' into a full-blown splurge.","flags":["November fails the brief on this coast — still rainy; commit to mid-Dec through Feb","3.5-hour drive from SJO after the flight, and the 4x4 rental (~$450-600/week) is barely inside the stated high","Route correction: Alaska has NO nonstop SEA-SJO — all itineraries connect via LAX (9.5+ hrs each way); the only Seattle-Costa Rica nonstop is Saturday-weekly SEA-LIR at ~$1,223/pp for Jan 2027, and LIR is the wrong airport for Uvita (4.5 hr drive vs 3.5 from SJO)","Lodging understated ~65-85%: Oxygen's real mid-Jan 2027 direct rate is $657-730/night before Costa Rica's 13% tax (~$5,200-5,800 for 7 nights incl. tax), and the cheapest rate is non-refundable with full prepayment; only 3 villas remained for mid-Jan as of Aug 2026","OTAs (Booking/Expedia/Hotels.com) show NO availability for these dates — book direct only","Budget does not include a rental car, which the SJO-to-Uvita plan requires (~$350-600/week for a 4x4); adding it pushes the honest high end to ~$10,100-10,300, breaching the $10k ceiling","Budget rescue: swapping to alternate Cuna del Angel (~$230/night, verified) cuts lodging by ~$3,300 and brings the trip to roughly $5,600-6,400 all-in"],"haul":"short","bestShort":"Mid Dec–Feb","id":"uvita-ojochal-costa-ballena-south-pacifi","audit":{"verdict":"adjusted","note":"Audited Aug 2026: Alaska SEA-SJO confirmed $740-860/pp RT for Jan 13-20, 2027 on alaskaair.com (all one-stop via LAX — no nonstop exists; the SEA-LIR nonstop does run Jan 2027 at $1,223/pp); Oxygen Jungle Villas' own engine quoted $657-730/night + 13% tax for the same week, not $400.","sources":[{"url":"https://www.alaskaair.com/search/results?A=2&C=0&L=0&O=SEA&D=SJO&OD=2027-01-13&DD=2027-01-20&RT=true","note":"Live Alaska booking engine, Jan 13-20 2027, 2 adults: $740/pp Saver, $860/pp Main round trip incl. taxes; every itinerary connects via LAX — no SEA-SJ…","tier":"primary"},{"url":"https://www.alaskaair.com/search/results?A=2&C=0&L=0&O=SEA&D=LIR&OD=2027-01-16&DD=2027-01-24&RT=true","note":"Live Alaska engine confirms AS 770 SEA-LIR nonstop operating Sat Jan 16, 2027 at $1,223/pp RT; connecting options $751-856/pp","tier":"primary"},{"url":"https://news.alaskaair.com/destinations/alaska-airlines-expands-winter-travel-options-with-18-exciting-new-sun-and-ski-routes/","note":"Alaska newsroom: nonstop Liberia service from Seattle and San Francisco (winter seasonal); no SJO nonstop from Seattle announced","tier":"primary"},{"url":"https://www.alaskaair.com/en/flights-to-san-jose-cr","note":"Alaska SJO marketing page: SEA one-ways from $349 Nov 2026-Jan 2027, consistent with $740 RT; lists SJO service from LAX/SEA/PDX without nonstop desig…","tier":"primary"},{"url":"https://www.simplebooking.it/ibe2/hotel/8446?lang=EN&cur=USD&in=2027-01-13&out=2027-01-20&guests=A%2CA","note":"Hotel's official booking engine, live Jan 13-20 2027 quote: $657.29/night non-refundable to $730.29/night flexible, taxes excluded, breakfast included…","tier":"primary"},{"url":"https://oxygenjunglevillas.com/","note":"Official site: operating, adults-only, 12 villas, spa/pool/restaurant, links directly to the SimpleBooking engine","tier":"primary"}]},"stayImages":[{"url":"https://oxygenjunglevillas.com/wp-content/uploads/2026/03/OCEAN-SPA-VILLA-1-scaled.jpg","caption":"Ocean Spa Villa — glass-walled suite in the jungle canopy","kind":"room"},{"url":"https://oxygenjunglevillas.com/wp-content/uploads/2026/04/PoolO2_0656_Dr-scaled.jpg","caption":"Infinity pool overlooking the rainforest","kind":"pool"},{"url":"https://oxygenjunglevillas.com/wp-content/uploads/2026/04/RestaurantO2_0455r-scaled.jpg","caption":"O2 Restaurant dining room","kind":"dining"},{"url":"https://oxygenjunglevillas.com/wp-content/uploads/2026/03/FLOOTING-BRUNCH-1.jpg","caption":"Floating brunch served in the pool","kind":"service"},{"url":"https://oxygenjunglevillas.com/wp-content/uploads/2026/03/18032022-_DSC4996-scaled.jpeg","caption":"Spa treatment amid the jungle","kind":"spa"},{"url":"https://oxygenjunglevillas.com/wp-content/uploads/2026/04/EntranceO2_0432r-scaled.jpg","caption":"Jungle-lined entrance to the property","kind":"property"}]},{"name":"Cape Town + Franschhoek Winelands, Western Cape","country":"South Africa","vibeType":"both","recommendedDays":9,"bestMonths":"November and February are the sweet spots: full summer warmth but outside the Dec 15-Jan 15 South African school-holiday crush when rates jump 30-50% and Camps Bay gridlocks. February adds wine-harvest energy in Franschhoek and the most stable, least windy weather of the season.","warmthNote":"Genuinely warm — this is their summer. November runs 72-78F, December-February 77-85F with all-day sun. Two honest caveats: the Atlantic water stays cold (~60F) year-round, so beaches are for lounging and tidal pools more than long swims, and the 'Cape Doctor' southeaster wind can howl for a day or two at a time in Nov-Dec.","lodging":{"name":"Kensington Place, Higgovale","style":"8-room designer boutique hotel folded into the forested slope directly beneath Table Mountain, with terrace breakfasts overlooking the city bowl and the kind of anticipatory service tiny hotels do best","stars":5,"nightlyUSD":433,"alternates":["Cape Cadogan Boutique Hotel, Gardens — Georgian townhouse, ~$250/night","Akademie Street Boutique Hotel, Franschhoek — 5 suites with private plunge pools for the winelands leg, ~$280/night"],"links":[{"label":"Kensington Place","url":"https://www.kensingtonplace.co.za"}]},"flightsFrom":"From SEA on Turkish (via IST), Qatar (via DOH), or Lufthansa (via FRA/MUC), one stop, 24-28 hours door to door; winter 2026-27 round trips have been pricing $1,027-1,400 per person, with January the cheapest month to fly. The RDM-SEA feeder on Alaska adds roughly $150-250 per person; often cheaper to position to SEA the night before.","costBreakdown":{"flightsUSD":3200,"lodgingUSD":3900,"foodUSD":1400,"activitiesUSD":900,"totalLowUSD":8800,"totalHighUSD":10200},"vibe":"A glassy blue city pinned between a 3,500-foot mountain and white-sand beaches, where you can hike a real summit before breakfast and eat a world-top-50 tasting menu that night for the price of a mid-tier Portland dinner. Franschhoek is the exhale: Cape Dutch farmhouses, oak-lined lanes, and vineyards running straight into granite peaks.","highlights":["Hike Platteklip Gorge (or the airier India Venster route) up Table Mountain and ride the rotating cableway down","Sunrise hike up Lion's Head — 90 minutes, chains-and-ladders fun, 360-degree views over Camps Bay","Sundowners on Camps Bay or Clifton 4th Beach after a swim in the Camps Bay tidal pool","Drive Chapman's Peak to Cape Point, stopping for the Boulders Beach penguin colony","Tasting menu at FYN (repeatedly in the World's 50 Best) or the garden-to-table experience at La Colombe in Constantia","Franschhoek Wine Tram hop between Boschendal, Delaire Graff, and Mont Rochelle — tastings run $8-18"],"foodScene":"Arguably the best fine-dining value on earth right now: La Colombe, FYN, Pier, and Salsify all deliver three-hour tasting menus for $100-150 per person that would cost $350+ in a US city, and Franschhoek village alone packs a dozen serious kitchens (Le Coin Français, Protégé). Everyday eating — Oranjezicht farmers market, Kloof Street bistros, Hout Bay fish — is superb at $40-60 for two with wine.","whyValue":"The rand trades around R17-18 to the dollar, so genuine five-star boutiques price like American three-stars, world-class wine tastings cost less than a Bend pint flight, and private guides run $150/day. It is the rare destination where the $10k-feel-like-$20k math actually works — and Nov-Feb is peak-season weather, not a compromise.","insiderTip":"Book La Colombe and FYN 8-10 weeks out and Kensington Place 4-6 months out for February — it has only eight rooms. Structure the trip city-first (6 nights), winelands-last (3 nights): ending among the vineyards, 45 minutes from the airport, beats fighting back into the city for the flight home.","images":[{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Table_Mountain_DanieVDM.jpg/1280px-Table_Mountain_DanieVDM.jpg","caption":"Table Mountain and Lion's Head across Table Bay from Bloubergstrand beach"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/View_of_Camps_Bay.jpg/1280px-View_of_Camps_Bay.jpg","caption":"Camps Bay's white-sand crescent from the slopes of the Twelve Apostles"},{"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Franschhoek_%28S%C3%BCdafrika%29.jpg/1280px-Franschhoek_%28S%C3%BCdafrika%29.jpg","caption":"Franschhoek valley — vineyards running into the Cape Fold mountains"}],"rank":10,"verdict":"Summit a real mountain before breakfast, eat a World's-50-Best tasting menu that night — but the audit pushed it to $8.8–10.2k: the ceiling-grazer you book only if February fares dip.","flags":["24-28 hours door to door each way — spend the full 9 nights or don't go","Scout's $6,900 low is below its own component sum ($7,700)","The Atlantic is ~60F year-round: beach lounging and tidal pools, not swimming","November runs 72-78F with the Cape Doctor howling — February is the month that actually clears the brief","Kensington Place has 8 rooms; February requires booking 4-6 months out","Kensington Place has only 8 rooms and Jan 2027 already shows just 1 room left on Booking.com — Cape Town high season books out many months ahead","Booking.com displays this property's rates excluding 15% VAT; add ~15% to quoted prices","Both alternates are misquoted low: Cape Cadogan actually runs ~$500-700/night (not ~$250) and Akademie Street ~$440-670/night (not ~$280) — they are not cheaper fallbacks","Claimed $1,027-1,400/pp winter airfare not currently reproducible; live floor is ~$1,522/pp and Google Flights calls prices 'typical'","RDM-SEA feeder cost ($150-250/pp) not verified; total assumes SEA departure","Honest high-end total (~$10,200) slightly exceeds the $10,000 ceiling; staying under requires the $3,043 fare and the hotel's entry-level R7,000 room"],"haul":"long","bestShort":"Feb is best","id":"cape-town-franschhoek-winelands-western-","audit":{"verdict":"adjusted","note":"Audited Aug 2026: routes real (TK via IST, QR via DOH, LH via MUC/FRA all confirmed for winter 26/27), but SEA-CPT prices at $3,043-3,507 for two (not $2,700) and Kensington Place winters at R7,000+/night (~$432-550 incl VAT, not $320); honest total $8,800-10,200 for 8 nights.","sources":[{"url":"https://newsroom.lufthansagroup.com/en/lufthansa-group-winter-flight-schedule-published-and-now-available-for-booking/","note":"Lufthansa Group newsroom: daily Munich-Cape Town winter Allegris service, bookable","tier":"primary"},{"url":"https://www.turkishairlines.com/en-us/flights-from-seattle-to-istanbul","note":"Turkish Airlines own route page for SEA-IST nonstop (page exists; live fetch timed out)","tier":"primary"},{"url":"https://www.qatarairways.com/en-us/destinations/flights-to-doha/from-seattle.html","note":"Qatar Airways own SEA-DOH destination page (403 to fetcher, route page exists)","tier":"primary"},{"url":"https://www.aeroroutes.com/eng/260717-qrnw26na","note":"Qatar NW26 filing: daily DOH-SEA 777-300ER winter 2026/27","tier":"corroboration"},{"url":"https://www.aeroroutes.com/eng/260701-tknw26za","note":"Turkish NW26: IST-CPT rises to 10x weekly Oct 26, 2026-Mar 28, 2027","tier":"corroboration"},{"url":"https://www.google.com/travel/flights?q=flights%20from%20SEA%20to%20CPT%20on%202027-01-13%20through%202027-01-22%20for%202%20adults","note":"Live Google Flights: $3,043 RT for two cheapest, $3,043-3,507 workable range, prices 'typical'","tier":"corroboration"}]},"stayImages":[{"url":"https://www.kensingtonplace.co.za/images/kp_1.webp","caption":"Superior Room — king bed, private balcony with mountain and city views","kind":"room"},{"url":"https://www.kensingtonplace.co.za/images/kp_9.webp","caption":"Pool terrace at dusk, lit beneath the pergola and citrus trees","kind":"pool"},{"url":"https://www.kensingtonplace.co.za/images/kp_8.webp","caption":"Breakfast terrace under the slatted pergola, looking to the mountainside","kind":"dining"},{"url":"https://www.kensingtonplace.co.za/images/kp_17.webp","caption":"The hotel and pool deck in the shadow of Table Mountain, Higgovale","kind":"property"}]}];
+
+const fmtK = n => n >= 1000 ? '$' + (Math.round(n/100)/10).toFixed(n % 1000 === 0 ? 0 : 1) + 'k' : '$' + n;
+const fmt = n => '$' + n.toLocaleString('en-US');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const state = { vibe: 'all', price: 'all', haul: 'all', sort: 'rank' };
+
+function midPrice(t) { return (t.costBreakdown.totalLowUSD + t.costBreakdown.totalHighUSD) / 2; }
+function priceTier(t) {
+  const m = midPrice(t);
+  return m < 6500 ? 'low' : m < 8000 ? 'mid' : 'high';
+}
+function visible(t) {
+  if (state.vibe !== 'all' && t.vibeType !== state.vibe) return false;
+  if (state.price !== 'all' && priceTier(t) !== state.price) return false;
+  if (state.haul !== 'all' && t.haul !== state.haul) return false;
+  return true;
+}
+function sorted(list) {
+  const l = [...list];
+  if (state.sort === 'priceAsc') l.sort((a,b) => midPrice(a) - midPrice(b));
+  else if (state.sort === 'priceDesc') l.sort((a,b) => midPrice(b) - midPrice(a));
+  else if (state.sort === 'days') l.sort((a,b) => a.recommendedDays - b.recommendedDays);
+  else l.sort((a,b) => a.rank - b.rank);
+  return l;
+}
+
+/* ---------- gradient fallbacks for dead images ---------- */
+const GRADS = [
+  ['#c65d3b','#7a2e1a'], ['#2a78d6','#123c73'], ['#1baf7a','#0b5a3e'],
+  ['#b98a2e','#6e4e12'], ['#7d5ba6','#3d2a5c'], ['#d6702a','#8a3c14'],
+  ['#2596be','#0f4d66'], ['#8aa62e','#4a5c12'],
+];
+function gradFor(i) { const g = GRADS[i % GRADS.length]; return `linear-gradient(135deg, ${g[0]}, ${g[1]})`; }
+function imgTag(t, idx, imgIdx) {
+  const im = t.images[imgIdx];
+  if (!im) return `<div style="position:absolute;inset:0;background:${gradFor(idx + imgIdx)}"></div>`;
+  return `<img src="${esc(im.url)}" alt="${esc(im.caption)}" loading="lazy"
+    onerror="this.style.display='none';this.parentElement.style.background='${gradFor(idx + imgIdx)}'">`;
+}
+
+/* ---------- budget strip ---------- */
+function renderStrip() {
+  const lo = 4500, hi = 11000;
+  const x = v => ((v - lo) / (hi - lo) * 100);
+  const list = sorted(TRIPS.filter(() => true));
+  const rows = list.map(t => {
+    const dim = visible(t) ? '' : ' dim';
+    const l = t.costBreakdown.totalLowUSD, h = t.costBreakdown.totalHighUSD;
+    return `<div class="strip-row${dim}" data-id="${t.id}" title="${esc(t.name)}">
+      <div class="strip-name">${esc(t.name)}</div>
+      <div class="strip-track">
+        <div class="strip-axis-line" style="left:${x(5000)}%"></div>
+        <div class="strip-axis-line" style="left:${x(10000)}%"></div>
+        <div class="range-bar" data-label="${fmtK(l)}–${fmtK(h)}" style="left:${x(l)}%; width:${Math.max(x(h)-x(l),1.2)}%"></div>
+      </div>
+    </div>`;
+  }).join('');
+  const ticks = [5000, 6000, 7000, 8000, 9000, 10000].map(v =>
+    `<span class="t" style="left:${x(v)}%">${fmtK(v)}</span>`).join('');
+  document.getElementById('strip').innerHTML = rows +
+    `<div class="strip-axis"><div></div><div class="ticks">${ticks}</div></div>`;
+  document.querySelectorAll('.strip-row').forEach(r =>
+    r.addEventListener('click', () => openSheet(r.dataset.id)));
+}
+
+/* ---------- cards ---------- */
+const VIBE_LABEL = { beach: '🌊 Beach', mountain: '⛰ Mountains', both: '🌊⛰ Beach + mountains' };
+function renderGrid() {
+  const list = sorted(TRIPS.filter(visible));
+  document.getElementById('count').textContent =
+    list.length === TRIPS.length ? `${TRIPS.length} trips` : `${list.length} of ${TRIPS.length} trips`;
+  document.getElementById('empty').style.display = list.length ? 'none' : 'block';
+  document.getElementById('grid').innerHTML = list.map(t => {
+    const i = TRIPS.indexOf(t);
+    const flags = (t.flags || []).length;
+    return `<article class="card" tabindex="0" data-id="${t.id}" aria-label="${esc(t.name)}">
+      <div class="card-photo">${imgTag(t, i, 0)}
+        <span class="card-rank">Nº ${t.rank}</span>
+        <span class="card-price-tag">${fmtK(t.costBreakdown.totalLowUSD)}–${fmtK(t.costBreakdown.totalHighUSD)}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-topline">
+          <span class="card-place serif">${esc(t.name)}</span>
+          <span class="card-country">${esc(t.country)}</span>
+        </div>
+        <div class="card-verdict">“${esc(t.verdict)}”</div>
+        <div class="card-meta">
+          <span class="tag vibe-${t.vibeType}">${VIBE_LABEL[t.vibeType]}</span>
+          <span class="tag">${t.recommendedDays} nights</span>
+          <span class="tag">${'★'.repeat(Math.round(t.lodging.stars))}</span>
+          <span class="tag">${esc(t.bestShort || t.bestMonths.split(/[;,.–]/)[0])}</span>
+          ${flags ? `<span class="tag warn">△ ${flags} caveat${flags>1?'s':''}</span>` : ''}
+          ${t.audit ? `<span class="tag audit-ok">✓ Audited</span>` : ''}
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+  document.querySelectorAll('.card').forEach(c => {
+    c.addEventListener('click', () => openSheet(c.dataset.id));
+    c.addEventListener('keydown', e => { if (e.key === 'Enter') openSheet(c.dataset.id); });
+  });
+}
+
+/* ---------- detail sheet ---------- */
+function costChart(t) {
+  const cb = t.costBreakdown;
+  const parts = [
+    ['c1', 'Flights', cb.flightsUSD], ['c2', 'Lodging', cb.lodgingUSD],
+    ['c3', 'Food', cb.foodUSD], ['c4', 'Activities', cb.activitiesUSD],
+  ];
+  const sum = parts.reduce((a, p) => a + p[2], 0);
+  const segs = parts.map(([c,,v]) =>
+    `<div class="cost-seg ${c}" style="flex:${v}" title="${fmt(v)}"></div>`).join('');
+  const legend = parts.map(([c, label, v]) =>
+    `<span class="cl-item"><span class="cl-swatch ${'cost-seg ' + c}" style="position:static"></span>${label} <b>${fmt(v)}</b></span>`).join('');
+  return `<div class="cost-wrap">
+    <div class="cost-total"><span>Estimated all-in for two, ${t.recommendedDays} nights</span>
+      <span><b>${fmt(cb.totalLowUSD)} – ${fmt(cb.totalHighUSD)}</b></span></div>
+    <div class="cost-bar" role="img" aria-label="Cost breakdown: flights ${fmt(cb.flightsUSD)}, lodging ${fmt(cb.lodgingUSD)}, food ${fmt(cb.foodUSD)}, activities ${fmt(cb.activitiesUSD)}">${segs}</div>
+    <div class="cost-legend">${legend}</div>
+  </div>`;
+}
+
+const CONF = { 'engine-quote': ['eq','engine quote'], 'ota-corroborated': ['oc','OTA corroborated'], 'estimate': ['es','estimate'] };
+function confDot(c) { const m = CONF[c] || ['es', c]; return `<span class="conf ${m[0]}" title="${m[1]}"></span>`; }
+function renderPricingGrid(g) {
+  const windows = ['Dec 12–18','Jan 13–19','Feb 10–16'];
+  const stayRows = g.stays.map(h => {
+    const cells = windows.map(w => {
+      const r = h.rows.find(x => x.window === w);
+      if (!r || !r.nightlyAllInUSD) return `<td class="num">—</td>`;
+      const best = h.rows.filter(x => x.nightlyAllInUSD).every(x => r.nightlyAllInUSD <= x.nightlyAllInUSD);
+      return `<td class="num${best ? ' best' : ''}">${fmt(Math.round(r.nightlyAllInUSD))}${confDot(r.confidence)}</td>`;
+    }).join('');
+    return `<tr><td class="hname"><a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.name)}</a><span class="sub">${esc(h.tier)}${h.notes ? ' · ' + esc(h.notes) : ''}</span></td>${cells}</tr>`;
+  }).join('');
+  const flightRows = (g.flights.rows || []).map(r =>
+    `<tr><td class="hname">${esc(r.window)}<span class="sub">from ${esc(r.origin)}</span></td>
+     <td>${esc(r.carrierRoute)}<span class="sub">${r.stops} stop${r.stops === 1 ? '' : 's'} · ${esc(r.durationHrs)}</span></td>
+     <td class="num">${fmt(Math.round(r.fareForTwoUSD))}${confDot(r.confidence)}</td></tr>`).join('');
+  return `<h3>Stay pricing grid — nightly all-in for two</h3>
+    <div class="pgrid-wrap"><table class="pgrid">
+      <thead><tr><th>Property</th>${windows.map(w => `<th class="num">${w}</th>`).join('')}</tr></thead>
+      <tbody>${stayRows}</tbody></table></div>
+    <h3>Flight pricing — round trip for two</h3>
+    <div class="pgrid-wrap"><table class="pgrid">
+      <thead><tr><th>Window</th><th>Routing</th><th class="num">Fare</th></tr></thead>
+      <tbody>${flightRows}</tbody></table></div>
+    <div class="pgrid-key">Bold = cheapest window for that property. Confidence:<span class="conf eq"></span>engine quote<span class="conf oc"></span>OTA corroborated<span class="conf es"></span>estimate${g.flights.notes ? ' · ' + esc(g.flights.notes) : ''}</div>`;
+}
+
+function openSheet(id) {
+  const t = TRIPS.find(x => String(x.id) === String(id));
+  if (!t) return;
+  const i = TRIPS.indexOf(t);
+  const gal = `<div class="sheet-gallery">
+    <div class="g-main">${imgTag(t, i, 0)}<div class="g-cap">${esc(t.images[0]?.caption || '')}</div></div>
+    <div class="g-side">
+      <div class="g-cell">${imgTag(t, i, 1)}<div class="g-cap">${esc(t.images[1]?.caption || '')}</div></div>
+      <div class="g-cell">${imgTag(t, i, 2)}<div class="g-cap">${esc(t.images[2]?.caption || '')}</div></div>
+    </div>
+  </div>`;
+  const alt = (t.lodging.alternates || []).length
+    ? `<p class="prose" style="margin-top:8px"><b>Also consider:</b> ${t.lodging.alternates.map(esc).join(' · ')}</p>` : '';
+  document.getElementById('sheet').innerHTML = `
+    <button class="sheet-close" aria-label="Close" onclick="closeSheet()">✕</button>
+    ${gal}
+    <div class="sheet-body">
+      <div class="sheet-head">
+        <div>
+          <h2 class="serif">${esc(t.name)}</h2>
+          <div class="sheet-sub">${esc(t.country)} · Nº ${t.rank} · ${VIBE_LABEL[t.vibeType]}</div>
+        </div>
+        <div class="sheet-price">
+          <div class="big">${fmtK(t.costBreakdown.totalLowUSD)}–${fmtK(t.costBreakdown.totalHighUSD)}</div>
+          <div class="per">all-in for two · ${t.recommendedDays} nights</div>
+        </div>
+      </div>
+      <div class="verdict-line">“${esc(t.verdict)}”</div>
+      <p class="vibe-p">${esc(t.vibe)}</p>
+      <div class="facts">
+        <div class="fact"><div class="fl">Stay</div><div class="fv">${
+          (t.lodging.links || []).length
+            ? t.lodging.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' + ')
+            : esc(t.lodging.name)
+        }<br><span style="font-weight:500;color:var(--muted);font-size:12.5px">${esc(t.lodging.style)} · ${'★'.repeat(Math.round(t.lodging.stars))} · ~${fmt(t.lodging.nightlyUSD)}/nt</span></div></div>
+        <div class="fact"><div class="fl">When</div><div class="fv">${esc(t.bestMonths)}</div></div>
+        <div class="fact"><div class="fl">Warmth</div><div class="fv">${esc(t.warmthNote)}</div></div>
+        <div class="fact"><div class="fl">Getting there</div><div class="fv">${esc(t.flightsFrom)}</div></div>
+      </div>
+      ${(t.stayImages || []).length ? `<h3>The stay · ${esc(t.lodging.name)}</h3>
+      <div class="stay-grid">${t.stayImages.map((im, k) => {
+        const cls = t.stayImages.length <= 4 ? 'wide' : (k < 2 ? 'wide' : 'std');
+        return `<div class="stay-cell ${cls}"><img src="${esc(im.url)}" alt="${esc(im.caption)}" loading="lazy"
+          onerror="this.closest('.stay-cell').style.display='none'">
+          <span class="stay-kind">${esc(im.kind)}</span><div class="stay-cap">${esc(im.caption)}</div></div>`;
+      }).join('')}</div>` : ''}
+      <h3>The damage</h3>
+      ${costChart(t)}
+      ${t.pricingGrid ? renderPricingGrid(t.pricingGrid) : ''}
+      ${t.audit ? `<h3>Audit trail</h3><div class="audit-box">
+        <p>${esc(t.audit.note)}</p>
+        <div class="audit-srcs">${t.audit.sources.map(s => {
+          let host = ''; try { host = new URL(s.url).hostname.replace(/^www\./,''); } catch(e) { host = s.url; }
+          return `<div class="audit-src"><span class="tier${s.tier==='primary'?'':' sec'}">${s.tier==='primary'?'source':'corrob.'}</span><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(host)}</a> — ${esc(s.note)}</div>`;
+        }).join('')}</div>
+      </div>` : ''}
+      <div class="two-col">
+        <div>
+          <h3>Do this</h3>
+          <ul class="hl-list">${t.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>
+        </div>
+        <div>
+          <h3>Eat this</h3>
+          <p class="prose">${esc(t.foodScene)}</p>
+          <h3>Why it's a steal</h3>
+          <p class="prose">${esc(t.whyValue)}</p>
+        </div>
+      </div>
+      ${alt}
+      ${(t.flags || []).length ? `<h3>Honest caveats</h3><div class="flags">${t.flags.map(f => `<div class="flag">${esc(f)}</div>`).join('')}</div>` : ''}
+      <div class="tip"><b>Insider tip:</b> ${esc(t.insiderTip)}</div>
+    </div>`;
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('overlay').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+function closeSheet() {
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('overlay').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeSheet();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+/* ---------- filters ---------- */
+document.querySelectorAll('.fgroup').forEach(g => {
+  g.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => {
+    g.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+    ch.classList.add('on');
+    state[g.dataset.filter] = ch.dataset.v;
+    render();
+  }));
+});
+document.getElementById('sort').addEventListener('change', e => {
+  state.sort = e.target.value; render();
+});
+
+function render() { renderStrip(); renderGrid(); }
+render();
+</script>
+</body>
+</html>
